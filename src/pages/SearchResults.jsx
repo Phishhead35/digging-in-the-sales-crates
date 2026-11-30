@@ -342,6 +342,31 @@ function rankByRelevance(list, query) {
   return out;
 }
 
+/**
+ * Added 2026-11-30, alongside the "Sold Out" badge above. A sold-out
+ * Turntable Lab listing (result.available === false) can still be an exact,
+ * tier-0 relevance match, which would otherwise seat it ahead of other,
+ * actually-buyable results. The badge alone would let someone miss it and
+ * click through to a dead end anyway, so this pushes every sold-out result
+ * to the end of the FULL list, after every in-stock result regardless of
+ * relevance tier or price.
+ *
+ * A plain stable sort on "is this sold out" (0 or 1) does the job in one
+ * pass: Array.prototype.sort has been spec-guaranteed stable since ES2019,
+ * so every result keeps its existing relevance/price order relative to
+ * every other result on the same side of that split. Nothing is hidden,
+ * only reordered, and only sources that set `available` (currently just
+ * Turntable Lab) are affected; every other source's results have
+ * `available === undefined`, which sorts as "not sold out".
+ *
+ * Returns a NEW array. Does not mutate the input.
+ */
+function sortSoldOutLast(list) {
+  return list
+    .slice()
+    .sort((a, b) => (a.available === false ? 1 : 0) - (b.available === false ? 1 : 0));
+}
+
 // ── Duplicate listings ────────────────────────────────────────
 // The CDandLP feed returned the same listing twice for "Kind of Blue" (two
 // identical "Third Kind Of Blue" cards, 2026-10-29). Two cards with the same
@@ -498,12 +523,36 @@ function RecordCard({ result, onWishlist, wishlisted, onResultClick, priority, p
 
         <div style={{
           position: 'absolute', top: 10, left: 10,
-          padding: '3px 10px', borderRadius: 100, fontSize: 10, fontWeight: 600,
-          fontFamily: 'var(--font-mono)', letterSpacing: 0.5,
-          background: meta.bg,
-          color: meta.fg,
+          display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4,
         }}>
-          {meta.label}
+          <div style={{
+            padding: '3px 10px', borderRadius: 100, fontSize: 10, fontWeight: 600,
+            fontFamily: 'var(--font-mono)', letterSpacing: 0.5,
+            background: meta.bg,
+            color: meta.fg,
+          }}>
+            {meta.label}
+          </div>
+          {/* Added 2026-11-30 alongside functions/api/search-turntablelab.js
+              passing through Shopify's `available` flag. Sold-out Turntable
+              Lab listings are included on purpose (so the column isn't empty
+              when something's out of stock) but previously looked identical
+              to a buyable one: same price, same working "View Deals" button,
+              no way to tell before clicking through to a dead end. This
+              badge, plus sorting these results toward the end of the page
+              (see sortSoldOutLast below), lets someone see it, skip past it,
+              and come back later to check if it's back in stock. */}
+          {result.available === false && (
+            <div style={{
+              padding: '3px 10px', borderRadius: 100, fontSize: 10, fontWeight: 600,
+              fontFamily: 'var(--font-mono)', letterSpacing: 0.5,
+              background: 'rgba(0,0,0,0.75)',
+              color: '#fff',
+              border: '1px solid rgba(239,68,68,0.6)',
+            }}>
+              SOLD OUT
+            </div>
+          )}
         </div>
 
         <button onClick={handleWishlist} style={{
@@ -852,7 +901,11 @@ export default function SearchResults() {
       // sorts cheapest first and weaves unpriced results through. See the
       // comment block above UNPRICED_CADENCE for why.
       const deduped = dedupeResults(combined);
-      const ranked = rankByRelevance(deduped, q);
+      // sortSoldOutLast runs after relevance+price ranking, not inside it,
+      // so sold-out results keep their relative order among themselves and
+      // in-stock results keep theirs, with only the sold-out/in-stock split
+      // reordered. See its comment above for why.
+      const ranked = sortSoldOutLast(rankByRelevance(deduped, q));
 
       setAllResults(ranked);
       setResults(ranked);

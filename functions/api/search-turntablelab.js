@@ -350,7 +350,7 @@ async function fetchJson(endpoint) {
 /* ------------------------------------------------------------------ */
 /* Normalization -> the shape SearchResults.jsx already reads          */
 /* id, title, cover_image, thumb, lowest_price, lowest_condition,      */
-/* year, country, label, format, genre, source, uri, url              */
+/* available, year, country, label, format, genre, source, uri, url   */
 /* ------------------------------------------------------------------ */
 
 function normalize(p) {
@@ -374,6 +374,20 @@ function normalize(p) {
 
     lowest_price: parsePrice(p.price),
     lowest_condition: 'New',
+
+    // Added 2026-11-30. The suggest endpoint is deliberately asked for
+    // unavailable (sold out) products too, via
+    // resources[options][unavailable_products]=last below, so a thin TTL
+    // column doesn't go empty when something's out of stock. Until this
+    // field existed, SearchResults.jsx had no way to tell a sold-out
+    // listing apart from a buyable one: same price, same working-looking
+    // "View Deals" button, no indication the click leads to a dead end.
+    // Root-caused 2026-11-30 after Joe hit exactly that on "Ahmad Jamal
+    // Trio: The Awakening" (available: false on turntablelab.com).
+    // Shopify's own `available` is the source of truth; missing/undefined
+    // defaults to true (assume purchasable) rather than hiding a real
+    // result over a field gap.
+    available: p.available !== false,
 
     year: null,             // not exposed by the API, only prose in `body`
     country: null,
