@@ -38,6 +38,44 @@ const RESULTS_PER_PAGE = 20;
 // Discogs paginates (see doSearch), so this caps that one source.
 const MAX_PAGES = 10;
 
+// ── Cover image loading (LCP fix, 2026-11-30) ─────────────────
+// Cloudflare Web Analytics for Nov 16-30 2026 showed LCP 81% good, with every
+// poor load on /search/ and every debug entry pointing at a Discogs cover in
+// .record-card (3.8 to 4.4 seconds). Three changes address it:
+//
+//   1. doSearch now fetches all four sources at the same time instead of one
+//      after another (see the comment inside doSearch). Cover images cannot
+//      start downloading until results render, and results waited on the
+//      slowest chain of four API calls. This is the big one.
+//   2. The first EAGER_IMAGE_COUNT cards load their covers right away at high
+//      priority. Before, only card 1 did, and cards 2 to 4 were lazy and low
+//      priority even though they sit in the first row on desktop. All four
+//      are the same size, so whichever paints first becomes the LCP element.
+//   3. A preconnect to the image hosts (below) opens the connection while the
+//      API calls are still running, so the first cover does not also pay for
+//      DNS and TLS setup.
+//
+// Discogs image URLs are signed, so the w:600 size in the URL cannot be
+// changed client-side without breaking the signature. Not attempted.
+const EAGER_IMAGE_COUNT = 4;
+
+// Runs once when this module loads. Guarded for any non-browser build step,
+// and skipped if the tag already exists (for example if a prerendered page
+// already has it baked in). No crossorigin attribute on purpose: the card
+// images are plain <img> requests without CORS, and a preconnect only gets
+// reused when its credentials mode matches the request.
+const IMAGE_HOSTS = ['https://i.discogs.com', 'https://i.ebayimg.com'];
+if (typeof document !== 'undefined' && document.head) {
+  for (const host of IMAGE_HOSTS) {
+    if (!document.head.querySelector(`link[rel="preconnect"][href="${host}"]`)) {
+      const link = document.createElement('link');
+      link.rel = 'preconnect';
+      link.href = host;
+      document.head.appendChild(link);
+    }
+  }
+}
+
 // ── Partner store card slot ───────────────────────────────────
 // One rotating partner store card sits in the results grid at position 5
 // (index 4). It shipped 2026-07-09 to fix two weeks of zero store clicks,
@@ -802,8 +840,54 @@ export default function SearchResults() {
     try {
       const combined = [];
 
-      if (src === 'all' || src === 'discogs') {
-        const data = await searchDiscogs(q, pg, RESULTS_PER_PAGE);
+      // ── Fetch every source at once (2026-11-30) ──
+      // These four calls used to run one after another, each waiting for the
+      // previous one to finish, so a search took Discogs + eBay + CDandLP +
+      // Turntable Lab added together before anything rendered. Now they all
+      // start together and the wait is only as long as the slowest one.
+      //
+      // Results are still processed and pushed into `combined` in the same
+      // fixed order as before (Discogs, eBay, CDandLP, Turntable Lab), not in
+      // the order the responses happen to arrive. That matters: dedupeResults
+      // keeps the first copy it sees, and rankResults keeps arrival order for
+      // unpriced results. Ranking output is identical to the old code.
+      //
+      // allSettled, not all: one source failing never cancels the others.
+      // `run` wraps each call so even a synchronous throw becomes a rejection
+      // that allSettled can catch. Each block below unwraps its result inside
+      // the same try/catch it always had, so error handling and api_error
+      // tracking are unchanged, with one improvement: if searchDiscogs ever
+      // throws (it is written not to), that now shows the "Discogs is busy"
+      // notice instead of failing the whole search.
+      //
+      // GA4 NOTE: latency_ms on view_search_results will drop after this
+      // ships, because it measures wall-clock time for the whole search.
+      // Compare latency only from 2026-11-30 forward, not against older weeks.
+      const wantDiscogs = src === 'all' || src === 'discogs';
+      const wantEbay = firstPage && (src === 'all' || src === 'ebay');
+      const wantCDandLP = firstPage && (src === 'all' || src === 'cdandlp');
+      const wantTTL = firstPage && (src === 'all' || src === 'turntablelab');
+
+      const run = (want, fn) => (want ? Promise.resolve().then(fn) : Promise.resolve(null));
+      const unwrap = (settled) => {
+        if (settled.status === 'rejected') throw settled.reason;
+        return settled.value;
+      };
+
+      const [discogsRes, ebayRes, cdRes, ttlRes] = await Promise.allSettled([
+        run(wantDiscogs, () => searchDiscogs(q, pg, RESULTS_PER_PAGE)),
+        run(wantEbay, () => searchEbay(q)),
+        run(wantCDandLP, () => searchCDandLP(q)),
+        run(wantTTL, () => searchTurntableLab(q)),
+      ]);
+
+      if (wantDiscogs && discogsRes.status === 'rejected') {
+        const msg = discogsRes.reason?.message || 'network';
+        setDiscogsDown(true);
+        trackApiError('discogs', msg.match(/\d{3}/)?.[0] || 'network', `Discogs search failed: ${msg}`);
+        setTotalPages(1);
+      } else if (wantDiscogs) {
+        const data = discogsRes.value || {};
         const items = (data.results || []).map(r => ({ ...r, source: 'discogs' }));
         // searchDiscogs never throws. On failure it returns an empty list
         // plus `error` (the HTTP status, or 'network'). Since 2026-10-03
@@ -823,9 +907,9 @@ export default function SearchResults() {
         setTotalPages(Math.min(MAX_PAGES, Math.max(1, Number(data.pagination && data.pagination.pages) || 1)));
       }
 
-      if (firstPage && (src === 'all' || src === 'ebay')) {
+      if (wantEbay) {
         try {
-          const ebayData = await searchEbay(q);
+          const ebayData = unwrap(ebayRes);
           const items = ebayData?.findItemsByKeywordsResponse?.[0]?.searchResult?.[0]?.item || [];
           const mapped = items.map(item => ({
             id: item.itemId?.[0],
@@ -845,9 +929,9 @@ export default function SearchResults() {
         }
       }
 
-      if (firstPage && (src === 'all' || src === 'cdandlp')) {
+      if (wantCDandLP) {
         try {
-          const cdData = await searchCDandLP(q);
+          const cdData = unwrap(cdRes);
           const rawItems = cdData?.information?.items || {};
           const items = Object.values(rawItems);
 
@@ -872,9 +956,9 @@ export default function SearchResults() {
         }
       }
 
-      if (firstPage && (src === 'all' || src === 'turntablelab')) {
+      if (wantTTL) {
         try {
-          const ttlData = await searchTurntableLab(q);
+          const ttlData = unwrap(ttlRes);
           // The Pages Function already returns the RecordCard shape
           // (cover_image, lowest_price, format[], genre[], affiliate url),
           // so unlike the other sources there is nothing to map here.
@@ -1051,7 +1135,7 @@ export default function SearchResults() {
       onWishlist={toggleWishlist}
       wishlisted={isWishlisted(r)}
       onResultClick={handleResultClick}
-      priority={index === 0}
+      priority={index < EAGER_IMAGE_COUNT}
       position={index + 1}
       searchTerm={query}
     />
