@@ -5,6 +5,71 @@
 //  in /blog-drafts — review, then convert into an entry below.
 // ─────────────────────────────────────────────────────────────
 export const BLOG_POSTS = {
+  'bob-james-one-nautilus-crate-spotlight': {
+    slug: 'bob-james-one-nautilus-crate-spotlight',
+    image: '/og/bob-james-one-nautilus-crate-spotlight.png',
+    title: `Bob James' One: The 1974 Jazz Record Hip-Hop Can't Stop Flipping`,
+    series: 'CRATE SPOTLIGHT',
+    date: '2026-11-30',
+    dateDisplay: 'November 30, 2026',
+    excerpt: `"Nautilus" closes Bob James' One and has been sampled more than 410 times. What the 1974 CTI album is, who flipped it, and whether to buy an original or the 2026 Ace reissue.`,
+    body: [
+      `Play the first ten seconds of "Nautilus" in a room full of heads and somebody names a rap record before the bass comes in. That is the strange fate of Bob James' One: its closing track has been sampled more than 410 times, according to WhoSampled's count cited on Wikipedia, and the album around it gets forgotten. We spent all of last week on it, six days and six flips, so here is the record itself and the copy we would buy. It pairs with our new [Bob James page](/artists/bob-james/).`,
+
+      { type: 'h2', text: `What One actually is` },
+      `One came out in 1974 on CTI, produced by Creed Taylor and recorded at Rudy Van Gelder's studio in Englewood Cliffs, New Jersey. It is a strange, generous album. James arranges Pachelbel and Mussorgsky, covers "Feel Like Making Love," and writes the rest himself. "Nautilus" closes side two and is close to a trio: James on keys, Gary King on bass, Idris Muhammad on drums. Creed Taylor named it for the submarine-dive intro.`,
+
+      { type: 'h2', text: `The flips` },
+      `The list is long, so here are the ones that matter to a crate. RZA lifted the bass riff for Ghostface Killah's "Daytona 500" on Ironman (1996). A Tribe Called Quest built "Clap Your Hands" on it for Midnight Marauders (1993). Pete Rock used it on "Sun Won't Come Out" from The Main Ingredient (1994). Before them came Run-DMC ("Beats to the Rhyme"), EPMD ("Brothers on My Jock") and Eric B. & Rakim ("Let the Rhythm Hit 'Em"), and Slick Rick replayed the bassline on "Children's Story." Our week also ran Madlib's Quasimoto flip, "Sparkdala," and Gensu Dean's beat for Planet Asia on "Thoroughest," from their 2013 album Abrasions.`,
+      `One record. Every one of those producers heard something different in it.`,
+      `If breaks like this are why you dig, the free [Breaks Bible sampler](/bundle/) covers 10 of the most-sampled breaks, with the original records and who flipped them.`,
+
+      { type: 'h2', text: `Which copy to buy` },
+      `You do not need a grail budget for this one. One reached number two on Billboard's jazz albums chart, so original CTI copies were pressed in real numbers. Check the label and the condition grade on any listing, and compare a few before you pay collector money. We have not A/B tested pressings, so this is a price call, not a sound verdict.`,
+      `If you want it to play, the new route is simple. Ace Records reissued One in 2026, and [Turntable Lab](https://www.turntablelab.com/products/bob-james-one-vinyl-lp?aff=56122) listed the Ace LP at $30.95 when we checked on November 30. That is the copy in our crate, and it is the one we played all week.`,
+
+      { type: 'h2', text: `Our call` },
+      `Buy the Ace reissue if "Nautilus" is the point. Hunt an original CTI if the artifact is the point, and let our search do the comparing across Discogs, eBay, CDandLP and Turntable Lab. Then go back and play the six records from our week, and listen for the moment each one drops the bass.`,
+      { type: 'cta', label: 'Compare every copy of Bob James One', href: '/search/?q=bob+james+one', note: 'eBay, Discogs, CDandLP and Turntable Lab in one search.' },
+
+      { type: 'h2', text: `FAQ` },
+      {
+        type: 'faq',
+        items: [
+          { q: `What album is "Nautilus" on?`, a: `One, Bob James' 1974 album on CTI. It is the last track on side two.` },
+          { q: `Who played on "Nautilus"?`, a: `Bob James on keyboards, Gary King on bass and Idris Muhammad on drums, with strings added. Creed Taylor produced and Rudy Van Gelder engineered.` },
+          { q: `Which hip-hop songs sample "Nautilus"?`, a: `Among many: Ghostface Killah "Daytona 500," A Tribe Called Quest "Clap Your Hands," Pete Rock & CL Smooth "Sun Won't Come Out," Run-DMC "Beats to the Rhyme," EPMD "Brothers on My Jock" and Eric B. & Rakim "Let the Rhythm Hit 'Em." Slick Rick replayed the bassline on "Children's Story."` },
+          { q: `Is Bob James' One in print?`, a: `Yes. Ace Records reissued it in 2026, and Turntable Lab listed it at $30.95 on November 30, 2026.` },
+          { q: `Where can I compare copies?`, a: `Vinyl Search checks eBay, Discogs, CDandLP and Turntable Lab at once.` },
+        ],
+      },
+      { type: 'links', title: 'Keep digging', items: [
+        { text: 'Bob James vinyl', href: '/artists/bob-james/' },
+        { text: 'A Tribe Called Quest vinyl', href: '/artists/a-tribe-called-quest/' },
+        { text: 'Pete Rock vinyl', href: '/artists/pete-rock/' },
+        { text: 'Wu-Tang Clan vinyl', href: '/artists/wu-tang-clan/' },
+        { text: 'The Beastie Boys and Ghostface Went Digging in the Same Catalog, Twelve Years Apart', href: '/blog/isaac-hayes-beastie-boys-ghostface-sample-dig/' },
+        { text: 'Pete Rock & CL Smooth: The Sample That Still Defines Boom Bap Vinyl', href: '/blog/pete-rock-vinyl-collecting-guide/' },
+      ] },
+      `Vinyl Search checks eBay, Discogs, CDandLP and Turntable Lab at once. Discogs links are plain links; we earn nothing on them.`,
+    ],
+    shopArtists: [
+      {
+        name: 'Bob James: One',
+        pageSlug: 'bob-james',
+        searchTerms: {
+          discogs: 'Bob James One',
+          ebay: 'Bob James One vinyl LP',
+          cdandlp: 'Bob James One',
+        },
+      },
+    ],
+    seo: {
+      title: `Bob James One Vinyl: The Nautilus Record and Which Copy to Buy`,
+      description: `"Nautilus" closes Bob James' 1974 CTI album One and has been sampled by Ghostface, Tribe, Pete Rock and Run-DMC. Original CTI or the 2026 Ace reissue?`,
+    },
+  },
+
   'led-zeppelin-iv-which-copy-to-buy': {
     slug: 'led-zeppelin-iv-which-copy-to-buy',
     image: '/og/led-zeppelin-iv-which-copy-to-buy.png',

@@ -2418,6 +2418,22 @@
         "east-coast"
       ],
       "canonicalForm": "Czarface"
+    },
+    {
+      "name": "Bob James",
+      "aliases": [
+        "BobJames",
+        "Bob James One",
+        "Nautilus",
+        "Take Me to the Mardi Gras",
+        "Westchester Lady",
+        "Touchdown"
+      ],
+      "genres": [
+        "jazz",
+        "fusion"
+      ],
+      "canonicalForm": "Bob James"
     }
   ]
 }

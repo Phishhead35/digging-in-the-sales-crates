@@ -1242,6 +1242,47 @@ export const ARTISTS = {
     },
   },
 
+  'bob-james': {
+    slug: 'bob-james',
+    name: 'Bob James',
+    tagline: 'The CTI keyboardist behind "Nautilus" and "Take Me to the Mardi Gras," two of the most-flipped records in hip-hop.',
+    genres: ['Jazz', 'Jazz-Funk', 'Fusion'],
+    searchTerms: {
+      discogs: 'Bob James',
+      ebay: 'Bob James vinyl LP',
+      cdandlp: 'Bob James',
+    },
+    // Turntable Lab carries the 2026 Ace Records reissue of One (listed at
+    // $30.95 on November 30, 2026), so its button stays on. Amazon is left off
+    // until Joe confirms an Amazon vinyl listing; flip amazonEligible to true
+    // and add an amazonSearchTerm then.
+    turntablelabEligible: true,
+    amazonEligible: false,
+    bio: [
+      'Bob James was born on Christmas Day, 1939, in Marshall, Missouri. Mercury released his first album, Bold Conceptions, in 1963, produced by Quincy Jones. Creed Taylor later brought him to CTI as a producer, arranger and studio musician, and his own CTI albums followed: One (1974), Two (1975), Three (1976) and BJ4 (1977). After that he started his own label, Tappan Zee, with releases through Columbia, and Touchdown (1978) gave us "Angela," the theme from Taxi.',
+      'For crate diggers, those first CTI records are the whole story. Wikipedia says his early albums have been sampled often, with "Nautilus" and "Take Me to the Mardi Gras" leading the field. "Nautilus," the closing track on One, sits under Ghostface Killah\'s "Daytona 500," A Tribe Called Quest\'s "Clap Your Hands" and Pete Rock & CL Smooth\'s "Sun Won\'t Come Out." The bells and drums that open "Take Me to the Mardi Gras," his Paul Simon cover on Two, became a basic break beat, and Run-DMC used it on "Peter Piper." "Westchester Lady" from Three turned up in DJ Jazzy Jeff & the Fresh Prince\'s "Here We Go Again."',
+      'For buyers, the CTI albums were charting jazz records (One and Two both reached number two on Billboard\'s jazz albums chart), so originals are not scarce. Pay for condition, and check the label against the Discogs entry before you pay collector money. One is back in print from Ace Records, and we covered which copy to buy in [Bob James\' One: The 1974 Jazz Record Hip-Hop Can\'t Stop Flipping](/blog/bob-james-one-nautilus-crate-spotlight/). The flips lead to our [A Tribe Called Quest](/artists/a-tribe-called-quest/), [Pete Rock](/artists/pete-rock/) and [Wu-Tang Clan](/artists/wu-tang-clan/) pages.',
+    ],
+    essentialRecords: [
+      { title: 'One', year: 1974, label: 'CTI' },
+      { title: 'Two', year: 1975, label: 'CTI' },
+      { title: 'Three', year: 1976, label: 'CTI' },
+      { title: 'BJ4', year: 1977, label: 'CTI' },
+      { title: 'Touchdown', year: 1978, label: 'Tappan Zee' },
+    ],
+    producerCredits: [
+      '"Nautilus" (One, 1974) sampled by Ghostface Killah, "Daytona 500" (1996)',
+      '"Nautilus" also sampled by A Tribe Called Quest, "Clap Your Hands" (1993), and Pete Rock & CL Smooth, "Sun Won\'t Come Out" (1994)',
+      '"Take Me to the Mardi Gras" (Two, 1975) break used by Run-DMC, "Peter Piper"',
+      '"Westchester Lady" (Three, 1976) sampled by DJ Jazzy Jeff & the Fresh Prince, "Here We Go Again"',
+      'Creed Taylor produced One and Two at CTI, engineered by Rudy Van Gelder',
+    ],
+    seo: {
+      title: 'Bob James Vinyl Records | Digging in the Sales Crates',
+      description: 'Find Bob James vinyl records across Discogs, eBay, CDandLP, and Turntable Lab. Shop One, Two, Three and Touchdown, the CTI records behind "Nautilus" and "Take Me to the Mardi Gras."',
+    },
+  },
+
 };
 
 export const GENRES = {
