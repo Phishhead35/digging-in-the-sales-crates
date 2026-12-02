@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { withSlash } from '../utils/withSlash';
-import { Menu, X, Search, Home, Heart, TrendingDown, Mail, MapPin, BookOpen, Star, HelpCircle, Disc3, Info, FileText, Store, Coffee, Shirt, ArrowRight } from 'lucide-react';
+import { Menu, X, Search, Home, Heart, TrendingDown, Mail, MapPin, BookOpen, Star, HelpCircle, Disc3, Info, FileText, Store, Coffee } from 'lucide-react';
 import FollowUs from './FollowUs';
 import { AffiliateDisclosure } from './AffiliateDisclosure';
 import { track, trackNavClick, trackStoreClick, trackNewsletterClick, CLICK_SOURCES } from '../utils/analytics';
@@ -20,61 +20,10 @@ const SUPPORT_URL = 'https://buymeacoffee.com/digginginthesalescrates';
 const FOOTER_NEWSLETTER_URL = newsletterUrl('footer');
 const FOOTER_NEWSLETTER_SOURCE = 'footer_newsletter';
 
-// Merch (2026-12-02). /shop is a 302 in public/_redirects that points at the
-// Etsy shop (DigSalesCrates) with ref=ditsc_shortlink, so Etsy stats show
-// these visits. Link to /shop/ rather than Etsy directly: if the shop ever
-// moves, only _redirects changes. Clicks fire merch_click, not store_click,
-// so they stay out of the marketplace and NO_LEAK reports.
-const MERCH_URL = '/shop/';
-
-// Shop launch banner (2026-12-02). Shows above the header on every page until
-// END_AT, then removes itself; no deploy needed to take it down. END_AT is the
-// end of Dec 25 2026 Eastern, when the shirt sale ends. A visitor who closes
-// it does not see it again (stored per browser under DISMISS_KEY). For a
-// future banner, change the text, END_AT and DISMISS_KEY together.
-const MERCH_BANNER = {
-  lead: 'The shop is open',
-  rest: ': gear and guides for crate diggers.',
-  cta: 'Shop merch',
-  END_AT: Date.parse('2026-12-26T00:00:00-05:00'),
-  DISMISS_KEY: 'merch_banner_dismissed_2026_12',
-};
-const BANNER_HEIGHT = 40;
-
-function bannerStartsVisible() {
-  if (Date.now() >= MERCH_BANNER.END_AT) return false;
-  try { return localStorage.getItem(MERCH_BANNER.DISMISS_KEY) !== '1'; } catch { return true; }
-}
-
-// One nav entry: an internal route (to) renders a router Link; an outside
-// destination (href, used by Merch) renders a plain link in a new tab.
-function NavItem({ item, onClick, style, children }) {
-  if (item.href) {
-    return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer" onClick={onClick} style={style}>
-        {children}
-      </a>
-    );
-  }
-  return <Link to={withSlash(item.to)} onClick={onClick} style={style}>{children}</Link>;
-}
-
 export default function Layout({ children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [showBanner, setShowBanner] = useState(bannerStartsVisible);
   const location = useLocation();
-
-  const dismissBanner = () => {
-    setShowBanner(false);
-    try { localStorage.setItem(MERCH_BANNER.DISMISS_KEY, '1'); } catch { /* private mode: hide for this visit only */ }
-    track('merch_banner_dismiss', {});
-  };
-
-  const navClick = (item, place) => {
-    trackNavClick(item.label, item.to || item.href, place);
-    if (item.href) track('merch_click', { click_source: place, destination: item.href });
-  };
 
   useEffect(() => {
     let ticking = false;
@@ -112,12 +61,7 @@ export default function Layout({ children }) {
     // Renamed from "Where's My Shop?" (2026-10-29). That label read like a
     // store-owner portal; the page is a zip-code finder for shoppers.
     { to: '/local-shops',        label: 'Find Record Shops', icon: MapPin },
-    // Merch took Wishlist's header spot (2026-12-02). The header is at its
-    // width limit, and Wishlist is now reachable from the search page (Save
-    // buttons, Wishlist counter next to the search box), the footer and the
-    // hamburger menu. "Merch", not "Shop", so it isn't confused with Partner
-    // Shops or Find Record Shops.
-    { href: MERCH_URL,           label: 'Merch',             icon: Shirt },
+    { to: '/wishlist',           label: 'Wishlist',          icon: Heart },
     { to: '/faq',                label: 'FAQ',               icon: HelpCircle },
   ];
 
@@ -128,7 +72,6 @@ export default function Layout({ children }) {
   // "Partner Shops" (/shops, 2026-10-29) is here and not in the header for
   // the same reason: the header row is already at its width limit.
   const extraLinks = [
-    { to: '/wishlist',           label: 'Wishlist',          icon: Heart },
     { to: '/shops',              label: 'Partner Shops',     icon: Store },
     { to: '/featured-partners',  label: 'For Record Shop Owners', icon: Star },
     { to: '/about',              label: 'About',             icon: Info },
@@ -136,7 +79,6 @@ export default function Layout({ children }) {
   const menuLinks = [...navLinks, ...extraLinks];
 
   const isActive = (to) => {
-    if (!to) return false;
     if (to === '/') return location.pathname === '/';
     return location.pathname.startsWith(to);
   };
@@ -152,34 +94,6 @@ export default function Layout({ children }) {
         borderBottom: scrolled ? '1px solid var(--border)' : '1px solid transparent',
         transition: 'all 0.3s ease',
       }}>
-        {showBanner && (
-          <div className="merch-banner" role="region" aria-label="Shop announcement" style={{
-            height: BANNER_HEIGHT, background: '#f59e0b', color: '#000',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14,
-            padding: '0 44px', position: 'relative', fontSize: 14, fontWeight: 500,
-            whiteSpace: 'nowrap', overflow: 'hidden',
-          }}>
-            <Shirt size={18} aria-hidden="true" className="merch-banner-icon" style={{ flexShrink: 0 }} />
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              {MERCH_BANNER.lead}<span className="merch-banner-rest">{MERCH_BANNER.rest}</span>
-            </span>
-            <a href={MERCH_URL} target="_blank" rel="noopener noreferrer"
-              onClick={() => track('merch_click', { click_source: 'launch_banner', destination: MERCH_URL })}
-              style={{
-                display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0,
-                background: '#000', color: '#fff', borderRadius: 999,
-                padding: '5px 14px', fontSize: 13, fontWeight: 600, textDecoration: 'none',
-              }}>
-              {MERCH_BANNER.cta} <ArrowRight size={14} aria-hidden="true" />
-            </a>
-            <button type="button" onClick={dismissBanner} aria-label="Close announcement" style={{
-              position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)',
-              color: '#000', padding: 6, borderRadius: 6, display: 'flex',
-            }}>
-              <X size={16} />
-            </button>
-          </div>
-        )}
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', height: 64, gap: 32 }}>
 
@@ -208,9 +122,9 @@ export default function Layout({ children }) {
                 links across the free space so there is no dead gap after the
                 logo; on narrow widths it packs tight like before. */}
             <div className="desktop-nav" style={{ display: 'flex', gap: 2, flex: 1, justifyContent: 'space-evenly', alignItems: 'center' }}>
-              {navLinks.map((item) => { const { to, label, icon: Icon, comingSoon } = item; return (
-                <NavItem key={to || href} item={item}
-                  onClick={() => navClick(item, 'header_desktop')}
+              {navLinks.map(({ to, label, icon: Icon, comingSoon }) => (
+                <Link key={to} to={withSlash(to)}
+                  onClick={() => trackNavClick(label, to, 'header_desktop')}
                   style={{
                   display: 'flex', alignItems: 'center', gap: 6,
                   padding: '8px 12px', borderRadius: 8, fontSize: 12, fontWeight: 500,
@@ -233,8 +147,8 @@ export default function Layout({ children }) {
                       NEW
                     </span>
                   )}
-                </NavItem>
-              ); })}
+                </Link>
+              ))}
             </div>
 
             {/* Mobile toggle */}
@@ -256,9 +170,9 @@ export default function Layout({ children }) {
             background: 'var(--bg-surface)', borderBottom: '1px solid var(--border)',
             padding: '16px 24px',
           }}>
-            {menuLinks.map((item) => { const { to, label, icon: Icon, comingSoon } = item; return (
-              <NavItem key={to || href} item={item}
-                onClick={() => navClick(item, 'header_mobile')}
+            {menuLinks.map(({ to, label, icon: Icon, comingSoon }) => (
+              <Link key={to} to={withSlash(to)}
+                onClick={() => trackNavClick(label, to, 'header_mobile')}
                 style={{
                 display: 'flex', alignItems: 'center', gap: 10,
                 padding: '12px 0', color: isActive(to) ? 'var(--amber)' : 'var(--text-primary)',
@@ -276,8 +190,8 @@ export default function Layout({ children }) {
                     NEW
                   </span>
                 )}
-              </NavItem>
-            ); })}
+              </Link>
+            ))}
           </div>
         )}
       </nav>
@@ -308,12 +222,6 @@ export default function Layout({ children }) {
         }
         @media (min-width: 1200px) {
           .mobile-toggle { display: none !important; }
-        }
-        /* Launch banner: phones get the short version ("The shop is open"
-           plus the button) so it stays one line at BANNER_HEIGHT. */
-        @media (max-width: 640px) {
-          .merch-banner-rest, .merch-banner-icon { display: none !important; }
-          .merch-banner { gap: 10px !important; font-size: 13px !important; }
         }
 
         /* CLS FIX (Aug 2026)
@@ -355,8 +263,7 @@ export default function Layout({ children }) {
       `}</style>
 
       {/* Main */}
-      {/* paddingTop clears the fixed header, plus the banner while it shows. */}
-      <main className="site-main" style={{ paddingTop: 64 + (showBanner ? BANNER_HEIGHT : 0), overflowX: 'hidden', width: '100%' }}>
+      <main className="site-main" style={{ paddingTop: 64, overflowX: 'hidden', width: '100%' }}>
         {children}
       </main>
 
@@ -390,12 +297,12 @@ export default function Layout({ children }) {
 
           {/* Footer nav links */}
           <div style={{ display: 'flex', gap: 20, justifyContent: 'center', marginBottom: 20, flexWrap: 'wrap' }}>
-            {menuLinks.map((item) => (
-              <NavItem key={item.to || item.href} item={item}
-                onClick={() => navClick(item, 'footer')}
+            {menuLinks.map(({ to, label }) => (
+              <Link key={to} to={withSlash(to)}
+                onClick={() => trackNavClick(label, to, 'footer')}
                 style={{ fontSize: 11, color: 'var(--text-primary)', textDecoration: 'none' }}>
-                {item.label}
-              </NavItem>
+                {label}
+              </Link>
             ))}
           </div>
 

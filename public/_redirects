@@ -16,14 +16,9 @@
 # and only falls back to utm_source=direct when none are present. A rule here
 # would match first and bring back the hard-coded tags.
 
-# Merch shop (2026-12-02): /shop moved from Pinterest to the Etsy shop.
-# ref=ditsc_shortlink tags these visits in Etsy's shop stats. The site's
-# Merch nav link and launch banner both point here (MERCH_URL in Layout.jsx).
-# 302 so the destination can change later.
-/shop        https://www.etsy.com/shop/DigSalesCrates?ref=ditsc_shortlink  302
-/shop/       https://www.etsy.com/shop/DigSalesCrates?ref=ditsc_shortlink  302
-
 # Pinterest profile short links (302 so the destination can change later)
+/shop        https://www.pinterest.com/digginginthesalescrates/  302
+/shop/       https://www.pinterest.com/digginginthesalescrates/  302
 /pinterest   https://www.pinterest.com/digginginthesalescrates/  302
 /pinterest/  https://www.pinterest.com/digginginthesalescrates/  302
 
