@@ -5,6 +5,7 @@ import SearchTypeahead from '../components/SearchTypeahead';
 import useSearchTypeahead from '../hooks/useSearchTypeahead';
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
+import { withSlash } from '../utils/withSlash';
 import { Search, ExternalLink, ShoppingCart, Heart, AlertCircle, ChevronLeft, ChevronRight, Filter } from 'lucide-react';
 import { searchDiscogs, searchEbay, searchCDandLP, searchTurntableLab, formatPrice } from '../utils/api';
 import useSEO from '../hooks/useSEO';
@@ -22,6 +23,7 @@ import {
   trackWishlistAdd,
   trackWishlistRemove,
   trackApiError,
+  trackNavClick,
   marketplaceFromUrl,
   CLICK_SOURCES,
 } from '../utils/analytics';
@@ -593,15 +595,22 @@ function RecordCard({ result, onWishlist, wishlisted, onResultClick, priority, p
           )}
         </div>
 
-        <button onClick={handleWishlist} style={{
+        {/* Labeled Save pill (2026-12-02). Was a bare 32px heart that most
+            visitors never read as "add to wishlist". */}
+        <button onClick={handleWishlist}
+          aria-pressed={wishlisted}
+          aria-label={wishlisted ? 'Remove from your wishlist' : 'Save to your wishlist'}
+          style={{
           position: 'absolute', top: 10, right: 10,
-          width: 32, height: 32, borderRadius: '50%', display: 'flex',
-          alignItems: 'center', justifyContent: 'center',
-          background: wishlisted ? 'rgba(230,57,70,0.9)' : 'rgba(0,0,0,0.6)',
-          border: '1px solid rgba(255,255,255,0.1)',
+          height: 32, padding: '0 12px', borderRadius: 999, display: 'flex',
+          alignItems: 'center', justifyContent: 'center', gap: 6,
+          background: wishlisted ? 'rgba(230,57,70,0.95)' : 'rgba(0,0,0,0.75)',
+          border: '1px solid rgba(255,255,255,0.25)',
+          color: '#fff', fontSize: 12, fontWeight: 600,
           transition: 'all 0.2s',
         }}>
           <Heart size={14} fill={wishlisted ? 'white' : 'none'} color="white" />
+          {wishlisted ? 'Saved' : 'Save'}
         </button>
       </div>
 
@@ -754,6 +763,13 @@ export default function SearchResults() {
   const [wishlist, setWishlist] = useState(() => {
     try { return JSON.parse(localStorage.getItem('wishlist') || '[]'); } catch { return []; }
   });
+  // "Saved to your wishlist" confirmation after each add (2026-12-02).
+  const [savedToast, setSavedToast] = useState(false);
+  useEffect(() => {
+    if (!savedToast) return undefined;
+    const t = setTimeout(() => setSavedToast(false), 4000);
+    return () => clearTimeout(t);
+  }, [savedToast]);
 
   // FIX: Split source into two pieces.
   // activeSource drives the UI immediately (button highlight, no delay).
@@ -1112,6 +1128,7 @@ export default function SearchResults() {
       if (exists) {
         trackWishlistRemove({ itemTitle: item.title, marketplace: item.source });
       } else {
+        setSavedToast(Date.now());
         trackWishlistAdd({
           itemTitle: item.title,
           itemPrice: item.lowest_price,
@@ -1151,8 +1168,8 @@ export default function SearchResults() {
   return (
     <div style={{ maxWidth: 1280, margin: '0 auto', padding: '32px 16px', width: '100%', boxSizing: 'border-box', overflowX: 'hidden' }}>
 
-      <form onSubmit={handleSearch} style={{ marginBottom: 32 }}>
-        <div style={{ display: 'flex', gap: 0, maxWidth: 640 }}>
+      <form onSubmit={handleSearch} style={{ marginBottom: 32, display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 0, maxWidth: 640, flex: '1 1 320px' }}>
           <div style={{ position: 'relative', flex: 1 }}>
             <Search size={16} style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none', zIndex: 1 }} />
             <input
@@ -1185,6 +1202,20 @@ export default function SearchResults() {
             DIG
           </button>
         </div>
+        {/* Wishlist counter (2026-12-02). Wishlist left the header nav for
+            Merch, so its way in now lives where people save records. */}
+        <Link to={withSlash('/wishlist')}
+          onClick={() => trackNavClick('Wishlist', '/wishlist', 'search_header')}
+          style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            padding: '12px 18px', borderRadius: 10, fontSize: 14, fontWeight: 600,
+            color: '#fff', textDecoration: 'none', whiteSpace: 'nowrap',
+            background: 'var(--bg-card)',
+            border: wishlist.length ? '1px solid rgba(230,57,70,0.6)' : '1px solid var(--border)',
+          }}>
+          <Heart size={16} color="#e63946" fill={wishlist.length ? '#e63946' : 'none'} aria-hidden="true" />
+          Wishlist ({wishlist.length})
+        </Link>
       </form>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 24, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -1322,6 +1353,24 @@ export default function SearchResults() {
         <p style={{ textAlign: 'center', color: '#fff', fontSize: 12, margin: '10px 0 0' }}>
           Page 1 covers every store. Pages 2 and up list more Discogs releases.
         </p>
+        </div>
+      )}
+
+      {savedToast && (
+        <div role="status" style={{
+          position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)',
+          zIndex: 200, display: 'flex', alignItems: 'center', gap: 14,
+          padding: '12px 18px', borderRadius: 12, maxWidth: 'calc(100% - 32px)',
+          background: '#16161d', border: '1px solid var(--amber)',
+          color: '#fff', fontSize: 14,
+        }}>
+          <Heart size={16} color="#e63946" fill="#e63946" aria-hidden="true" />
+          <span>Saved to your wishlist.</span>
+          <Link to={withSlash('/wishlist')}
+            onClick={() => trackNavClick('Wishlist', '/wishlist', 'search_toast')}
+            style={{ color: 'var(--amber)', fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap' }}>
+            View it
+          </Link>
         </div>
       )}
 
