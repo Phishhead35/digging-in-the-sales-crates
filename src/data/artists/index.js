@@ -1344,9 +1344,10 @@ export const ARTISTS = {
       ebay: 'Eazy-E vinyl LP',
       cdandlp: 'Eazy-E',
     },
-    // Amazon left off until Joe confirms a current Eazy-Duz-It vinyl listing;
-    // flip amazonEligible to true and add an amazonSearchTerm then.
-    amazonEligible: false,
+    // Amazon confirmed by Joe on December 8, 2026: it carries Eazy-Duz-It on
+    // vinyl and nothing else, so the search is pinned to that album.
+    amazonEligible: true,
+    amazonSearchTerm: 'Eazy-E Eazy-Duz-It vinyl',
     bio: [
       'Eazy-E was born Eric Lynn Wright on September 7, 1964, in Compton, California. He founded Ruthless Records in 1987 with Jerry Heller as his business partner, and he was a member of N.W.A. alongside Dr. Dre, Ice Cube, DJ Yella and MC Ren. N.W.A. and the Posse came out on November 6, 1987, collecting material first issued as singles on Macola.',
       'His solo debut, Eazy-Duz-It, arrived on Ruthless and Priority in November 1988, produced almost entirely by Dr. Dre and DJ Yella. It went double platinum. The third single, "We Want Eazy," borrows heavily from Bootsy\'s Rubber Band\'s "Ahh... The Name Is Bootsy, Baby" (1977), and Bootsy turns up at the end of the video in exchange for the sample. We covered both records in [Before "We Want Eazy," There Was "We Want Bootsy"](/blog/eazy-e-we-want-eazy-bootsy-sample/).',
