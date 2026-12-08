@@ -2434,6 +2434,22 @@
         "fusion"
       ],
       "canonicalForm": "Bob James"
+    },
+    {
+      "name": "Eazy-E",
+      "aliases": [
+        "Eazy E",
+        "EazyE",
+        "Eric Wright",
+        "Eazy-Duz-It",
+        "Eazy Duz It",
+        "We Want Eazy"
+      ],
+      "genres": [
+        "hip-hop",
+        "west-coast"
+      ],
+      "canonicalForm": "Eazy-E"
     }
   ]
 }

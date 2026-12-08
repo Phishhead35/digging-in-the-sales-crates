@@ -5,6 +5,76 @@
 //  in /blog-drafts — review, then convert into an entry below.
 // ─────────────────────────────────────────────────────────────
 export const BLOG_POSTS = {
+  'eazy-e-we-want-eazy-bootsy-sample': {
+    slug: 'eazy-e-we-want-eazy-bootsy-sample',
+    image: '/og/eazy-e-we-want-eazy-bootsy-sample.png',
+    title: `Before "We Want Eazy," There Was "We Want Bootsy"`,
+    series: 'SAMPLE DNA',
+    date: '2026-12-07',
+    dateDisplay: 'December 7, 2026',
+    excerpt: `Eazy-E's "We Want Eazy" borrows heavily from Bootsy's Rubber Band's "Ahh... The Name Is Bootsy, Baby." Where each record comes from, and which copies to buy.`,
+    body: [
+      `The chant came first. Before a crowd yelled "We want Eazy!" on Eazy-E's 1988 single, Bootsy Collins had a room yelling "We want Bootsy!" on Ahh... The Name Is Bootsy, Baby!, the 1977 Bootsy's Rubber Band album on Warner Bros. Eazy didn't hide it. "We Want Eazy" borrows heavily from Bootsy's title track, and in exchange for the sample, Bootsy makes a cameo at the end of the video. Our video on the pair was the most-watched thing we posted in November, so here are both records and how to buy them. Start with our new [Bootsy Collins](/artists/bootsy-collins/) and [Eazy-E](/artists/eazy-e/) pages.`,
+
+      { type: 'h2', text: `Record one: Ahh... The Name Is Bootsy, Baby!` },
+      `It came out in January 1977, produced by Bootsy and George Clinton and recorded at United Sound Systems in Detroit and Hollywood Sound Recorders. The title track opens side one and runs almost seven minutes, credited to Collins, Clinton and Maceo Parker. The album went to number one on Billboard's R&B albums chart. It even closes with a 20-second "Reprise: We Want Bootsy." The chant was the brand.`,
+
+      { type: 'h2', text: `Record two: "We Want Eazy"` },
+      `This is the third and final single from Eazy-Duz-It, released on Ruthless and Priority in November 1988. Dr. Dre and DJ Yella produced it, The D.O.C. wrote it, and Dre and MC Ren are on it with Eazy. It peaked at number seven on Billboard's Hot Rap Songs chart. Watch the video for Bootsy at the end, and for Ice Cube and MC Eiht in the crowd.`,
+
+      { type: 'h2', text: `Which copies to buy` },
+      `Neither record is rare. Bootsy's album topped the R&B chart, and Discogs lists the US Warner Bros. LP (BS 2972) from more than one pressing plant, so originals turn up. Match the label to a Discogs entry and read the condition grade before you pay collector money.`,
+      `Eazy-Duz-It went double platinum, so the album is easy to find too. If you only want the song, the 12-inch single puts "We Want Eazy" on side A with "Still Talkin'" on the flip. We have not A/B tested pressings, so this is an availability call, not a sound verdict.`,
+
+      { type: 'h2', text: `Our call` },
+      `Start with the Bootsy LP. It is the source, and a used US copy is the most direct version of this story you can own. Then add Eazy-Duz-It and play the two chants back to back. Our search compares Discogs, eBay, CDandLP and Turntable Lab at once, so let it find the cheapest clean copy of each.`,
+      { type: 'cta', label: 'Compare copies of Ahh... The Name Is Bootsy, Baby!', href: '/search/?q=bootsy+the+name+is+bootsy+baby', note: 'eBay, Discogs, CDandLP and Turntable Lab in one search.' },
+
+      { type: 'h2', text: `FAQ` },
+      {
+        type: 'faq',
+        items: [
+          { q: `What does "We Want Eazy" sample?`, a: `Bootsy's Rubber Band's "Ahh... The Name Is Bootsy, Baby," the title track of their 1977 Warner Bros. album. Bootsy appears at the end of the "We Want Eazy" video in exchange for the sample.` },
+          { q: `What album is "We Want Eazy" on?`, a: `Eazy-Duz-It, Eazy-E's 1988 solo debut on Ruthless and Priority. It was the album's third and final single.` },
+          { q: `Who produced "We Want Eazy"?`, a: `Dr. Dre and DJ Yella. The D.O.C. wrote it, and Dr. Dre and MC Ren appear on it.` },
+          { q: `What album is "Ahh... The Name Is Bootsy, Baby" on?`, a: `Bootsy's Rubber Band's second album, Ahh... The Name Is Bootsy, Baby!, released in January 1977 on Warner Bros. It reached number one on Billboard's R&B albums chart.` },
+          { q: `Where can I compare copies?`, a: `Vinyl Search checks eBay, Discogs, CDandLP and Turntable Lab at once.` },
+        ],
+      },
+      { type: 'links', title: 'Keep digging', items: [
+        { text: 'Bootsy Collins vinyl', href: '/artists/bootsy-collins/' },
+        { text: 'Eazy-E vinyl', href: '/artists/eazy-e/' },
+        { text: 'DJ Quik Made the G-Funk Blueprint a Year Before The Chronic', href: '/blog/dj-quik-quik-is-the-name-g-funk/' },
+        { text: 'Maggot Brain Is Getting Cut From Tape Again, and That\'s a Big Deal', href: '/blog/funkadelic-maggot-brain-reissue-2026/' },
+      ] },
+      `Vinyl Search checks eBay, Discogs, CDandLP and Turntable Lab at once. Discogs links are plain links; we earn nothing on them.`,
+    ],
+    shopArtists: [
+      {
+        name: 'Bootsy\'s Rubber Band: Ahh... The Name Is Bootsy, Baby!',
+        pageSlug: 'bootsy-collins',
+        searchTerms: {
+          discogs: 'Bootsy\'s Rubber Band Ahh The Name Is Bootsy Baby',
+          ebay: 'Bootsy Ahh The Name Is Bootsy Baby vinyl LP',
+          cdandlp: 'Bootsy The Name Is Bootsy Baby',
+        },
+      },
+      {
+        name: 'Eazy-E: Eazy-Duz-It',
+        pageSlug: 'eazy-e',
+        searchTerms: {
+          discogs: 'Eazy-E Eazy-Duz-It',
+          ebay: 'Eazy-E Eazy Duz It vinyl LP',
+          cdandlp: 'Eazy-E Eazy Duz It',
+        },
+      },
+    ],
+    seo: {
+      title: `Eazy-E "We Want Eazy" Sample: Bootsy's Rubber Band and Which Copies to Buy`,
+      description: `"We Want Eazy" borrows heavily from Bootsy's Rubber Band's "Ahh... The Name Is Bootsy, Baby" (1977). Both records, who made them, and which copies to buy.`,
+    },
+  },
+
   'bob-james-one-nautilus-crate-spotlight': {
     slug: 'bob-james-one-nautilus-crate-spotlight',
     image: '/og/bob-james-one-nautilus-crate-spotlight.png',

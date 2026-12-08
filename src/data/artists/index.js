@@ -1283,6 +1283,76 @@ export const ARTISTS = {
     },
   },
 
+  'eazy-e': {
+    slug: 'eazy-e',
+    name: 'Eazy-E',
+    tagline: 'The Compton rapper who started Ruthless Records, fronted N.W.A., and borrowed a Bootsy chant for "We Want Eazy."',
+    genres: ['Hip-Hop', 'West Coast', 'Gangsta Rap'],
+    searchTerms: {
+      discogs: 'Eazy-E',
+      ebay: 'Eazy-E vinyl LP',
+      cdandlp: 'Eazy-E',
+    },
+    // Amazon left off until Joe confirms a current Eazy-Duz-It vinyl listing;
+    // flip amazonEligible to true and add an amazonSearchTerm then.
+    amazonEligible: false,
+    bio: [
+      'Eazy-E was born Eric Lynn Wright on September 7, 1964, in Compton, California. He founded Ruthless Records in 1987 with Jerry Heller as his business partner, and he was a member of N.W.A. alongside Dr. Dre, Ice Cube, DJ Yella and MC Ren. N.W.A. and the Posse came out on November 6, 1987, collecting material first issued as singles on Macola.',
+      'His solo debut, Eazy-Duz-It, arrived on Ruthless and Priority in November 1988, produced almost entirely by Dr. Dre and DJ Yella. It went double platinum. The third single, "We Want Eazy," borrows heavily from Bootsy\'s Rubber Band\'s "Ahh... The Name Is Bootsy, Baby" (1977), and Bootsy turns up at the end of the video in exchange for the sample. We covered both records in [Before "We Want Eazy," There Was "We Want Bootsy"](/blog/eazy-e-we-want-eazy-bootsy-sample/).',
+      'Eazy-E died on March 26, 1995, at 30. Str8 off tha Streetz of Muthaphukkin Compton followed in January 1996. For buyers, Eazy-Duz-It sold in the millions, so copies are not scarce; check the label against the Discogs entry and read the condition grade before you pay up. The source side of his biggest flip lives on our [Bootsy Collins](/artists/bootsy-collins/) page.',
+    ],
+    essentialRecords: [
+      { title: 'N.W.A. and the Posse', year: 1987, label: 'Macola' },
+      { title: 'Eazy-Duz-It', year: 1988, label: 'Ruthless / Priority' },
+      { title: '5150: Home 4 tha Sick (EP)', year: 1992, label: 'Ruthless / Priority' },
+      { title: 'It\'s On (Dr. Dre) 187um Killa (EP)', year: 1993, label: 'Ruthless / Relativity / Epic' },
+      { title: 'Str8 off tha Streetz of Muthaphukkin Compton', year: 1996, label: 'Ruthless / Relativity / Epic' },
+    ],
+    producerCredits: [
+      '"We Want Eazy" (Eazy-Duz-It, 1988) samples Bootsy\'s Rubber Band, "Ahh... The Name Is Bootsy, Baby" (1977)',
+      'Eazy-Duz-It produced by Dr. Dre and DJ Yella; "We Want Eazy" written by The D.O.C.',
+    ],
+    seo: {
+      title: 'Eazy-E Vinyl Records | Digging in the Sales Crates',
+      description: 'Find Eazy-E vinyl records across Discogs, eBay, CDandLP, and Turntable Lab. Shop Eazy-Duz-It, N.W.A. and the Posse and the "We Want Eazy" 12-inch.',
+    },
+  },
+
+  'bootsy-collins': {
+    slug: 'bootsy-collins',
+    name: 'Bootsy Collins',
+    tagline: 'The star-glasses bassist from the J.B.\'s and P-Funk whose "We want Bootsy!" chant became "We Want Eazy."',
+    genres: ['Funk', 'P-Funk', 'Soul'],
+    searchTerms: {
+      discogs: 'Bootsy\'s Rubber Band',
+      ebay: 'Bootsy Collins vinyl LP',
+      cdandlp: 'Bootsy Collins',
+    },
+    // Amazon left off until Joe confirms current Bootsy's Rubber Band vinyl
+    // listings; flip amazonEligible to true and add an amazonSearchTerm then.
+    amazonEligible: false,
+    bio: [
+      'Bootsy Collins was born William Earl Collins on October 26, 1951, in Cincinnati, Ohio. In March 1970 his band, the Pacemakers, became James Brown\'s backing band, the J.B.\'s, and they lasted about 11 months with Brown. From there he joined George Clinton\'s Parliament-Funkadelic collective, and in 1997 he went into the Rock and Roll Hall of Fame with 15 other P-Funk members.',
+      'His own records came as Bootsy\'s Rubber Band on Warner Bros.: Stretchin\' Out in Bootsy\'s Rubber Band (1976), Ahh... The Name Is Bootsy, Baby! (1977), Bootsy? Player of the Year (1978) and This Boot Is Made for Fonk-N (1979). Ahh... The Name Is Bootsy, Baby! topped Billboard\'s R&B albums chart, and so did Player of the Year, whose "Bootzilla" was a number one R&B single. Ultra Wave (1980) was his first solo album.',
+      'For crate diggers, the title track of Ahh... The Name Is Bootsy, Baby! is the one to know: Eazy-E built "We Want Eazy" on it in 1988, and Bootsy appears in that video. We covered the pair in [Before "We Want Eazy," There Was "We Want Bootsy"](/blog/eazy-e-we-want-eazy-bootsy-sample/). These were charting albums, so originals are around. Discogs lists the US Warner Bros. LP of Ahh... (BS 2972) from more than one pressing plant, so match your label to an entry before you pay collector money. The Eazy side lives on our [Eazy-E](/artists/eazy-e/) page.',
+    ],
+    essentialRecords: [
+      { title: 'Stretchin\' Out in Bootsy\'s Rubber Band', year: 1976, label: 'Warner Bros.' },
+      { title: 'Ahh... The Name Is Bootsy, Baby!', year: 1977, label: 'Warner Bros.' },
+      { title: 'Bootsy? Player of the Year', year: 1978, label: 'Warner Bros.' },
+      { title: 'This Boot Is Made for Fonk-N', year: 1979, label: 'Warner Bros.' },
+      { title: 'Ultra Wave', year: 1980, label: 'Warner Bros.' },
+    ],
+    producerCredits: [
+      '"Ahh... The Name Is Bootsy, Baby" (1977) sampled by Eazy-E, "We Want Eazy" (1988)',
+      'Ahh... The Name Is Bootsy, Baby! produced by Bootsy Collins and George Clinton',
+    ],
+    seo: {
+      title: 'Bootsy Collins Vinyl Records | Digging in the Sales Crates',
+      description: 'Find Bootsy Collins and Bootsy\'s Rubber Band vinyl across Discogs, eBay, CDandLP, and Turntable Lab. Shop Ahh... The Name Is Bootsy, Baby!, the record behind "We Want Eazy."',
+    },
+  },
+
 };
 
 export const GENRES = {
