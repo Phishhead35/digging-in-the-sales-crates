@@ -23,7 +23,7 @@ export default function FollowUs() {
           target="_blank"
           rel="noopener noreferrer"
           className="follow-pill follow-pill--tiktok"
-          aria-label="Follow DITSC on TikTok"
+          aria-label="Follow Digging in the Sales Crates on TikTok"
           onClick={() => trackSocialClick('tiktok', 'follow_us_section')}
         >
           <TikTokIcon />
@@ -34,7 +34,7 @@ export default function FollowUs() {
           target="_blank"
           rel="noopener noreferrer"
           className="follow-pill follow-pill--facebook"
-          aria-label="Follow DITSC on Facebook"
+          aria-label="Follow Digging in the Sales Crates on Facebook"
           onClick={() => trackSocialClick('facebook', 'follow_us_section')}
         >
           <FacebookIcon />
@@ -48,7 +48,7 @@ export default function FollowUs() {
           target="_blank"
           rel="noopener noreferrer"
           className="follow-pill follow-pill--newsletter"
-          aria-label="Join the free DITSC weekly newsletter"
+          aria-label="Join the free Digging in the Sales Crates weekly newsletter"
           onClick={() => trackNewsletterClick(CLICK_SOURCES.FOLLOW_US)}
           style={{ background: 'var(--amber)', color: '#0a0a0f', fontWeight: 600 }}
         >

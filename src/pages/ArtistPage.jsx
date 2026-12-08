@@ -408,7 +408,7 @@ export default function ArtistPage({ type = 'artist' }) {
                 }}
                 onMouseOver={e => { e.currentTarget.style.borderColor = 'rgba(245,158,11,0.4)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
                 onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.transform = 'translateY(0)'; }}
-                title={`Search "${rec.title}" on DITSC`}
+                title={`Search "${rec.title}" across all four marketplaces`}
               >
                 {/* Disc icon */}
                 <div style={{
@@ -440,7 +440,7 @@ export default function ArtistPage({ type = 'artist' }) {
           </div>
 
           <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 16 }}>
-            Click any record to search it on DITSC across all four marketplaces.
+            Click any record to search it across all four marketplaces.
           </p>
         </div>
       </section>

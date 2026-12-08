@@ -64,7 +64,7 @@ export const ABOUT = {
       heading: 'More than a search box',
       paragraphs: [
         [
-          "Along the way DITSC grew into something bigger than price comparison. I make videos and write articles about the stories behind the records: where a sample came from, who flipped it, and why a reissue matters. Plenty of sites can tell you what a record is and what it costs. I want to tell you why it's worth owning. You can find all of it on ",
+          "Along the way Digging in the Sales Crates grew into something bigger than price comparison. I make videos and write articles about the stories behind the records: where a sample came from, who flipped it, and why a reissue matters. Plenty of sites can tell you what a record is and what it costs. I want to tell you why it's worth owning. You can find all of it on ",
           { href: '/watch-read', text: 'Watch & Read' },
           '.',
         ],
