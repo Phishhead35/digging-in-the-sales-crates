@@ -68,6 +68,9 @@ export const ARTISTS = {
     // above, so Amazon gets the same plain-text term rather than testing it.
     amazonEligible: true,
     amazonSearchTerm: 'Old Dirty Bastard vinyl',
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Ol\' Dirty Bastard — born Russell Tyrone Jones — was the most unpredictable member of the Wu-Tang Clan, and that\'s saying something. His 1995 debut, Return to the 36 Chambers: The Dirty Version, hit like nothing else in rap: no rules, no filters, pure Brooklyn chaos over RZA\'s grimy Staten Island production.',
       'His second album, Nigga Please (1999), showed a different side — smoother in places, still unmistakably ODB. He died in 2004 at 35. His records are collected hard because nobody sounded like him, and nobody ever will.',
@@ -101,6 +104,9 @@ export const ARTISTS = {
     // Donuts has stayed in active vinyl print through Stones Throw for
     // years. One of the safest bets on this whole list.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'James Dewitt Yancey — J Dilla — redefined what a drum machine could feel like. Working out of Detroit through the 1990s and early 2000s, he produced for A Tribe Called Quest, Common, Erykah Badu, and D\'Angelo before most fans knew his name.',
       'His solo output, especially Donuts (2006), finished hours before his death, stands as one of the most influential records in hip-hop history. A 31-track collage built entirely from samples, released on Stones Throw Records.',
@@ -138,6 +144,9 @@ export const ARTISTS = {
     },
     // Not eligible. The Cold Vein's original Definitive Jux pressing is
     // deep-crates territory, and most of the catalog hasn't been reissued.
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Cannibal Ox is Vast Aire and Vordul Mega — a Harlem rap duo whose 2001 debut The Cold Vein, produced entirely by El-P, is considered one of the most important underground hip-hop albums ever made. Dark, cinematic, and claustrophobic in the best way.',
       'Original pressings of The Cold Vein on Definitive Jux are the grail. Reissues exist, but collectors want the original. The duo released Blade of the Ronin in 2015 and a handful of follow-ups, but The Cold Vein is what the market chases.',
@@ -201,6 +210,9 @@ export const ARTISTS = {
     // Epic/Legacy keeps this catalog in heavy vinyl print. As safe a bet
     // as this list has.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Michael Jackson\'s Thriller (1982) is the best-selling album of all time and one of the most collected records on the planet. Original pressings on Epic, Japanese pressings, picture discs, and promo copies all command serious prices — and they move fast.',
       'His catalog from Off the Wall (1979) through Dangerous (1991) covers the peak of his creative run, and each album has its own collector submarket. Japanese and German pressings are particularly sought after for audio quality.',
@@ -234,6 +246,9 @@ export const ARTISTS = {
     // Madvillainy, MM..FOOD, and Operation: Doomsday have all had official
     // reissue runs, and demand since 2020 has kept them in circulation.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Daniel Dumile — MF DOOM, Viktor Vaughn, King Geedorah, Metal Fingers — was the most meticulous wordsmith in underground hip-hop. Born in London and raised on Long Island, he returned to music in 1999 with a metal mask and Operation: Doomsday, one of the most original debut albums in rap history.',
       'His 2004 collaboration with Madlib, Madvillainy on Stones Throw, is widely considered the greatest underground hip-hop record ever made. MM..FOOD followed the same year. His catalog under multiple aliases is dense, rewarding, and endlessly re-listenable.',
@@ -271,6 +286,9 @@ export const ARTISTS = {
     },
     // UMe's reissue program keeps this catalog permanently in print.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'No catalog attracts more collector attention than The Beatles. UK Parlophone originals from 1963–1966 are the grail — first pressings identified by specific matrix etchings, label variations, and sleeve conditions that collectors have documented obsessively for decades.',
       'The mono vs. stereo debate is central to Beatles collecting. Early albums were mixed in mono first, and many collectors argue the mono versions are the definitive ones. Original UK mono pressings of Rubber Soul, Revolver, and Sgt. Pepper\'s command serious premiums over their stereo counterparts.',
@@ -342,6 +360,9 @@ export const ARTISTS = {
     // this entry rather than the page's display name.
     amazonEligible: true,
     amazonSearchTerm: '2Pac vinyl',
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Tupac Shakur released five studio albums before his death at 25 in September 1996, and the posthumous catalog has kept coming ever since. His 1995 album Me Against the World — recorded while he was incarcerated — debuted at number one on the Billboard 200 and remains one of the most emotionally direct rap records ever made.',
       'All Eyez on Me (1996), his Death Row debut, was a double album that moved in two directions at once: raw West Coast party rap on disc one, dense introspective writing on disc two. The Don Killuminati: The 7 Day Theory — released under the Makaveli alias just two months after his death — hits differently knowing the timeline.',
@@ -418,6 +439,9 @@ export const ARTISTS = {
     // 36 Chambers and the group's landmark solo albums have a well-
     // documented, active reissue history. Confident yes.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'The Wu-Tang Clan released Enter the Wu-Tang (36 Chambers) on Loud Records in 1993 and changed hip-hop permanently. Nine MCs from Staten Island, production from RZA built on chopped soul samples and martial arts movie audio — raw, cinematic, and unlike anything else in the game. Original Loud pressings are among the most sought-after records in hip-hop collecting.',
       'Wu-Tang Forever (1997) arrived as a double album and debuted at number one. The production had evolved: bigger, more layered, still unmistakably RZA. The W (2000) and Iron Flag (2001) followed. Each member\'s solo output added another layer to one of the most interconnected catalogs in rap — GZA\'s Liquid Swords, Raekwon\'s Only Built 4 Cuban Linx, Ghostface\'s Ironman, Method Man\'s Tical.',
@@ -456,6 +480,9 @@ export const ARTISTS = {
     },
     // Sire/Rhino has kept this catalog in active reissue. Confident yes.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Madonna\'s Sire Records catalog — from her 1983 debut through Like a Prayer (1989) — is one of the most actively traded pop catalogs in the vinyl market. Original Sire pressings, especially UK and German editions, command premiums over domestic US copies. Her 12" single catalog is enormous and widely collected: "Holiday," "Lucky Star," "Material Girl," "Like a Virgin," and dozens more.',
       'Like a Prayer (1989) is the critical and commercial peak for collectors. The original Sire pressing with the prayer book insert intact is the one to find. The album\'s production — Patrick Leonard and Prince each contributed — holds up as one of the best-sounding pop records of the decade.',
@@ -495,6 +522,9 @@ export const ARTISTS = {
     // Blue Note, Atlantic, and Impulse! all run active reissue programs
     // (Craft Recordings among them) covering this exact catalog.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'John Coltrane recorded for three labels that define jazz collecting: Blue Note, Atlantic, and Impulse!. Each era sounds different, and each era\'s original pressings are chased hard. Blue Train (1958) is the Blue Note grail; originals with the deep groove and 47 West 63rd Street address routinely outperform reissues by 300 to 500 percent.',
       'The Atlantic years gave us Giant Steps and My Favorite Things; look for bullseye labels on the earliest pressings. The Impulse! era (A Love Supreme through the late spiritual work) is the most affordable entry point, with orange-and-black spine originals still surfacing at fair prices. RVG stamps in the dead wax mean Rudy Van Gelder cut the master.',
@@ -560,6 +590,9 @@ export const ARTISTS = {
     // Confirmed on Amazon and flipped 2026-09-17. Criminal Minded and
     // By All Means Necessary reissues are carried.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Boogie Down Productions formed in the South Bronx in 1986 around KRS-One and DJ Scott La Rock. Their 1987 debut, Criminal Minded, is one of hip-hop\'s foundational records: raw, minimal, and built from James Brown breaks and dancehall reggae inflections that few rap records were using yet. Scott La Rock was murdered months after its release, at just 25 years old.',
       'KRS-One kept the group going, and By All Means Necessary (1988) turned BDP into hip-hop\'s most visible political voice. Its cover, a direct nod to a famous Malcolm X photograph, signaled the shift; "My Philosophy" and "Stop the Violence" became genre-defining statements. Ghetto Music: The Blueprint of Hip Hop and Edutainment followed, cementing KRS-One\'s reputation as "The Teacher."',
@@ -596,6 +629,9 @@ export const ARTISTS = {
     // Confirmed on Amazon and flipped 2026-09-17. Mecca and the Soul
     // Brother is carried, including the Get On Down reissue.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Pete Rock is half of Pete Rock & CL Smooth and one of hip-hop\'s most influential producers, full stop. "They Reminisce Over You (T.R.O.Y.)," released April 2, 1992 as an Elektra 12" ahead of the album, is his signature: a tribute to Trouble T Roy of Heavy D & the Boyz, built from a loop of Tom Scott and The California Dreamers\' 1967 cover of Jefferson Airplane\'s "Today." Pete Rock flipped that same source two more times on the same album, on "Return of the Mecca" and "Skinz" — three different chops of one loop, and none of them sound repetitive.',
       'Mecca and the Soul Brother, the album built around T.R.O.Y., dropped June 9, 1992 on Elektra and is a cornerstone of golden-era boom bap: dense soul horns, drums mixed loud and dry. The Main Ingredient followed on November 8, 1994, also on Elektra — a tighter, moodier record and the duo\'s final album together, still underrated relative to Mecca.',
@@ -634,6 +670,9 @@ export const ARTISTS = {
     // Motown/Universal runs one of the most active reissue programs in
     // soul music, and What's Going On is a perennial vinyl reissue title.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Marvin Gaye signed to Motown\'s Tamla label at the start of the 1960s and built one of the label\'s defining voices: "How Sweet It Is (to Be Loved by You)," "Ain\'t That Peculiar," and 1968\'s "I Heard It Through the Grapevine" (written by Norman Whitfield and Barrett Strong) became the biggest-selling single in Motown\'s history at the time. He was also the label\'s most consistent duet partner, first with Tammi Terrell on "Ain\'t No Mountain High Enough" and "You\'re All I Need to Get By," then with Diana Ross on the 1973 album Diana & Marvin.',
       'What\'s Going On (1971) changed the terms entirely. Gaye pushed Motown to release it against resistance and became one of the first artists at the label to produce his own work, opening the door to Let\'s Get It On (1973), I Want You (1976), and Here, My Dear (1978), a raw, deeply personal record built around the end of his first marriage. These albums, along with the What\'s Going On single itself, are among the most sampled recordings in hip-hop and R&B production.',
@@ -747,6 +786,9 @@ export const ARTISTS = {
     // constant reissue, including the 2025 fortieth anniversary editions.
     // Confident yes.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Prince wrote, produced, arranged and mostly performed his own records from the start, and the catalog reflects a musician who never stopped moving. The Warner Bros. run from Dirty Mind in 1980 through Sign o\' the Times in 1987 covers minimal new wave funk, a stadium soundtrack, psychedelia and a sprawling double album in seven years.',
       'Original US pressings from that run are plentiful, which is good news for diggers. Purple Rain sold in the tens of millions, and 1999 and Around the World in a Day both went multi-platinum, so clean originals of the biggest titles still turn up in ordinary bins at ordinary prices. The scarcity sits elsewhere: the early Warner albums from before the breakthrough, promo and picture-disc variants, the Paisley Park era side projects, and the posthumous vault releases.',
@@ -831,6 +873,9 @@ export const ARTISTS = {
     // in constant reissue, which is exactly the major-label-reissue case
     // this flag is for. Confident yes.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Blondie came out of the same downtown New York scene as the Ramones and Television, then did the thing none of their peers managed: they kept the art-damaged instincts and sold records anyway. Parallel Lines arrived September 8, 1978 on Chrysalis, catalog CHR 1192, cut at the Record Plant with Mike Chapman producing, and it turned a CBGB band into a global act. The Library of Congress added it to the National Recording Registry in 2024.',
       'For crate diggers the draw is the sample lineage. Timbaland built the rhythm bed of Missy Elliott\'s "Work It" on the intro synth from "Heart of Glass," and "Rapture" put a rapped verse on top of a number one pop single in 1981, with Fab 5 Freddy and Grandmaster Flash named in the lyric. Blondie were paying attention to what was happening uptown while most of their scene was not.',
@@ -872,6 +917,9 @@ export const ARTISTS = {
     // Street title was NOT verified. Check an Amazon search before
     // switching it on.
     amazonEligible: false,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Gravediggaz were Prince Paul, RZA, Frukwan and Poetic, four artists who had all been dropped or sidelined by Tommy Boy and turned that grievance into a record. 6 Feet Deep landed August 9, 1994 on Gee Street and effectively invented horrorcore as a commercial proposition, though calling it a horror record undersells it. The graveyard imagery is a vehicle for satire aimed squarely at the industry that had just discarded them, and the jokes land.',
       'The production split is what collectors care about. Prince Paul handled the majority of the album and RZA produced three tracks, including "Nowhere to Run, Nowhere to Hide." This was 1994, the same year as the early Wu-Tang solo run, so 6 Feet Deep sits inside RZA\'s most productive stretch and almost never gets counted in it. Prince Paul and Frukwan had both come out of Stetsasonic, which explains the record\'s crate-dug looseness underneath the grime.',
@@ -908,6 +956,9 @@ export const ARTISTS = {
     // reissue, including a 180g AAA Small Batch cut of Hot Buttered Soul. A real
     // reissue house on a major catalog. Confident yes.
     amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Isaac Hayes rebuilt soul on his own terms at Enterprise, the Stax subsidiary that gave him room to ignore the three-minute single. Hot Buttered Soul arrived in June 1969 with four tracks across forty-five minutes, taking "By the Time I Get to Phoenix" and "Walk On By" and stretching them past the point where they were still cover versions. Shaft followed in 1971 and won him an Academy Award. Black Moses came the same year and sprawled across two LPs.',
       'Hip-hop has been in this catalog for decades, and rarely through the famous tracks. The Dust Brothers built "The Sounds of Science" on Paul\'s Boutique around "Walk From Regio\'s," a cue buried in the Shaft soundtrack rather than the theme. Ghostface Killah took "Going in Circles" off Black Moses for "Malcolm." Both flips came from deep inside double albums, which is the useful lesson: the value here is in the track lists, not the covers.',
@@ -993,10 +1044,12 @@ export const ARTISTS = {
       ebay: 'Main Source Breaking Atoms',
       cdandlp: 'Main Source',
     },
-    // Left false deliberately. Breaking Atoms came out on Wild Pitch, a small
-    // independent label, and Amazon's vinyl catalog for it was NOT verified.
-    // Check an Amazon search before switching this on.
-    amazonEligible: false,
+    // Amazon confirmed by Joe on December 8, 2026 (a search for "Main Source
+    // vinyl" returns the record), so the default search term is used.
+    amazonEligible: true,
+    // Turntable Lab stock confirmed in the site's own Turntable Lab search
+    // feed on December 8, 2026.
+    turntablelabEligible: true,
     bio: [
       'Main Source came together in 1989 around three producers: Toronto-born K-Cut and Sir Scratch, and Large Professor out of New York. Breaking Atoms, their only album with the original lineup, came out July 23, 1991 on Wild Pitch Records. It was built on an E-mu SP-1200 and leans on jazz and soul samples with layered percussion, and "Looking at the Front Door" reached number one on the Hot Rap Singles chart.',
       '"Live at the Barbeque" is the reason this record gets traced back to. It carries the first on-record appearance of Nas, alongside Joe Fatal and Akinyele, and that contribution was later sampled for Nas\'s Illmatic in 1994. Large Professor is the thread running forward from there: he produced three tracks on Illmatic, tying DJ Premier for the most credits on that album, and also worked with Mobb Deep, Kool G Rap, Akinyele and Pete Rock. Pete Rock co-produced one track on Breaking Atoms itself.',
@@ -1082,11 +1135,10 @@ export const ARTISTS = {
       cdandlp: 'Beastie Boys',
     },
     // Turntable Lab carries Paul's Boutique new (LP and 180g 2LP, confirmed in a
-    // live search on November 3, 2026), so its button stays on. Amazon is left
-    // off until Joe confirms an Amazon listing; flip amazonEligible to true and
-    // add an amazonSearchTerm such as 'Beastie Boys Paul\'s Boutique vinyl' then.
+    // live search on November 3, 2026). Amazon confirmed by Joe on December 8,
+    // 2026 ("Beastie Boys vinyl"), so both buttons are on.
     turntablelabEligible: true,
-    amazonEligible: false,
+    amazonEligible: true,
     bio: [
       'The Beastie Boys came out of New York and made two records that collectors keep returning to. Licensed to Ill arrived on Def Jam and Columbia on November 15, 1986, produced by Rick Rubin. It leaned on rock records, among them the Led Zeppelin drums under "Rhymin & Stealin." Paul\'s Boutique followed on Capitol on July 25, 1989, produced by the Dust Brothers.',
       'Paul\'s Boutique is the one that matters for crate diggers. It is built almost entirely from samples; Wikipedia counts 105 songs sampled across the album. It was a commercial disappointment on release, peaking at number 14 on the Billboard 200, and it was later certified double platinum. The trail leads to records you can actually buy: "[Looking Down the Barrel of a Gun](/blog/beastie-boys-looking-down-the-barrel-of-a-gun-sample/)" rests on the Incredible Bongo Band\'s "Last Bongo in Belgium" and Mountain\'s "Mississippi Queen," and our [Isaac Hayes post](/blog/isaac-hayes-beastie-boys-ghostface-sample-dig/) covers the Shaft cue behind "The Sounds of Science."',
@@ -1120,10 +1172,10 @@ export const ARTISTS = {
     },
     // Turntable Lab carries several Czarface LPs new (Meets Ghostface, Meets Metal Face,
     // A Fistful of Peril, Super What?, Czarmageddon!, confirmed in a live search on
-    // November 9, 2026), so its button stays on. Amazon is left off until Joe confirms
-    // an Amazon listing; flip amazonEligible to true and add an amazonSearchTerm then.
+    // November 9, 2026). Amazon confirmed by Joe on December 8, 2026 ("Czarface
+    // vinyl"), so both buttons are on.
     turntablelabEligible: true,
-    amazonEligible: false,
+    amazonEligible: true,
     // DJ 7L's shop, Soundtracks Beverly, is excluded from the general partner
     // rotation (no direct-purchase link), so it is pinned here on purpose.
     partnerOverride: ['Soundtracks Beverly'],
@@ -1253,11 +1305,10 @@ export const ARTISTS = {
       cdandlp: 'Bob James',
     },
     // Turntable Lab carries the 2026 Ace Records reissue of One (listed at
-    // $30.95 on November 30, 2026), so its button stays on. Amazon is left off
-    // until Joe confirms an Amazon vinyl listing; flip amazonEligible to true
-    // and add an amazonSearchTerm then.
+    // $30.95 on November 30, 2026). Amazon confirmed by Joe on December 8, 2026
+    // ("Bob James vinyl"), so both buttons are on.
     turntablelabEligible: true,
-    amazonEligible: false,
+    amazonEligible: true,
     bio: [
       'Bob James was born on Christmas Day, 1939, in Marshall, Missouri. Mercury released his first album, Bold Conceptions, in 1963, produced by Quincy Jones. Creed Taylor later brought him to CTI as a producer, arranger and studio musician, and his own CTI albums followed: One (1974), Two (1975), Three (1976) and BJ4 (1977). After that he started his own label, Tappan Zee, with releases through Columbia, and Touchdown (1978) gave us "Angela," the theme from Taxi.',
       'For crate diggers, those first CTI records are the whole story. Wikipedia says his early albums have been sampled often, with "Nautilus" and "Take Me to the Mardi Gras" leading the field. "Nautilus," the closing track on One, sits under Ghostface Killah\'s "Daytona 500," A Tribe Called Quest\'s "Clap Your Hands" and Pete Rock & CL Smooth\'s "Sun Won\'t Come Out." The bells and drums that open "Take Me to the Mardi Gras," his Paul Simon cover on Two, became a basic break beat, and Run-DMC used it on "Peter Piper." "Westchester Lady" from Three turned up in DJ Jazzy Jeff & the Fresh Prince\'s "Here We Go Again."',
