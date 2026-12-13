@@ -95,14 +95,24 @@ export const GUIDES = [
       {
         type: 'p',
         parts: [
-          'I buy records to play them. A $30 to $50 reissue you actually spin beats a $300 original that sits in a protective sleeve. Labels keep repressing golden-era albums from artists like A Tribe Called Quest, Gang Starr, and Eric B. & Rakim. If the original is out of reach, check whether a repress is in print before paying collector prices.',
+          'I buy records to play them. A $30 to $50 reissue you actually spin beats a $300 original that sits in a protective sleeve. Labels keep repressing golden-era albums from artists like ',
+          { href: '/artists/a-tribe-called-quest', text: 'A Tribe Called Quest' },
+          ', ',
+          { href: '/artists/gang-starr', text: 'Gang Starr' },
+          ', and ',
+          { href: '/artists/eric-b-and-rakim', text: 'Eric B. & Rakim' },
+          '. If the original is out of reach, check whether a repress is in print before paying collector prices.',
         ],
       },
       { type: 'h2', text: 'What sells cheap and what does not' },
       {
         type: 'p',
         parts: [
-          'Records that pressed in big numbers, like popular late-80s and 90s albums and major-label singles, show up used all the time and stay affordable. Small-label 12"s, promo-only pressings, and anything with a cult following, like early MF DOOM or Cannibal Ox, cost more because there are fewer copies.',
+          'Records that pressed in big numbers, like popular late-80s and 90s albums and major-label singles, show up used all the time and stay affordable. Small-label 12"s, promo-only pressings, and anything with a cult following, like early ',
+          { href: '/artists/mf-doom', text: 'MF DOOM' },
+          ' or ',
+          { href: '/artists/cannibal-ox', text: 'Cannibal Ox' },
+          ', cost more because there are fewer copies.',
         ],
       },
       {
@@ -115,7 +125,13 @@ export const GUIDES = [
       {
         type: 'p',
         parts: [
-          'Some of the cheapest records in any store are the ones hip-hop was built on: soul, funk, and jazz LPs that producers flipped. Isaac Hayes, Bob James, and the Fatback Band records are good places to start. The Breaks Bible lists the records behind the beats, and the ',
+          'Some of the cheapest records in any store are the ones hip-hop was built on: soul, funk, and jazz LPs that producers flipped. ',
+          { href: '/artists/isaac-hayes', text: 'Isaac Hayes' },
+          ', ',
+          { href: '/artists/bob-james', text: 'Bob James' },
+          ', and the ',
+          { href: '/artists/fatback-band', text: 'Fatback Band' },
+          ' records are good places to start. The Breaks Bible lists the records behind the beats, and the ',
           { href: '/bundle', text: 'free sampler' },
           ' is a good first look.',
         ],
@@ -207,7 +223,9 @@ export const GUIDES = [
       {
         type: 'p',
         parts: [
-          'That matters for hip-hop and soul, where one album can have a dozen pressings. If you want the original Wu-Tang Clan 36 Chambers on Loud, or a specific Pete Rock & CL Smooth 12", Discogs is where you confirm it. The release page also shows what people recently paid, so you can tell a fair price from a wishful one.',
+          'That matters for hip-hop and soul, where one album can have a dozen pressings. If you want the original Wu-Tang Clan 36 Chambers on Loud, or a specific ',
+          { href: '/artists/pete-rock', text: 'Pete Rock' },
+          ' & CL Smooth 12", Discogs is where you confirm it. The release page also shows what people recently paid, so you can tell a fair price from a wishful one.',
         ],
       },
       {
@@ -275,7 +293,13 @@ export const GUIDES = [
         parts: [
           'Digging in the Sales Crates runs ',
           { href: '/search', text: 'one search' },
-          ' across Discogs, eBay, CDandLP, and Turntable Lab, so you can compare sellers without opening four tabs. You still pick the seller. Try it on an artist you collect, like Wu-Tang Clan, MF DOOM, or Gang Starr.',
+          ' across Discogs, eBay, CDandLP, and Turntable Lab, so you can compare sellers without opening four tabs. You still pick the seller. Try it on an artist you collect, like ',
+          { href: '/artists/wu-tang-clan', text: 'Wu-Tang Clan' },
+          ', ',
+          { href: '/artists/mf-doom', text: 'MF DOOM' },
+          ', or ',
+          { href: '/artists/gang-starr', text: 'Gang Starr' },
+          '.',
         ],
       },
       {
