@@ -117,6 +117,13 @@
 //  a function replacer. A "$15" in the gift guide description was read as a
 //  "$1" placeholder and pasted part of the meta tag into description,
 //  og:description and twitter:description.
+//
+//  GUIDE REWRITE (2026-12-13): guide pages can now carry h2, table and faq
+//  blocks (see the block list at the top of src/data/guides.js). Tables are
+//  real <table> markup with <th> headings. Each guide gets an "Updated
+//  <month year>" line under the H1, datePublished and dateModified on its
+//  Article JSON-LD, FAQPage JSON-LD built from its faq block (faqJsonLd,
+//  shared with blog posts), and its sitemap lastmod from dateModified.
 // ─────────────────────────────────────────────────────────────
 
 import { promises as fs } from 'fs';
@@ -330,6 +337,10 @@ const guidePart = (part) => {
   return a(part.href, part.text);
 };
 const guideParts = (parts) => parts.map(guidePart).join('');
+// The plain words of a parts array, links included as their text. Used for
+// FAQ answers in JSON-LD, which take text, not HTML.
+const guidePartsText = (parts) =>
+  parts.map((part) => (typeof part === 'string' ? part : part.em || part.text || '')).join('');
 // ── Affiliate disclosure, mirroring <AffiliateDisclosure surface=...> ──
 // Same rule as the visible notice: name only the monetized partners that
 // partners.js says appear on this surface, add Amazon's own sentence only
@@ -394,14 +405,41 @@ const shopLinksHtml = (st) => {
   return links.join(' · ');
 };
 
-const guideBlocks = (blocks) =>
-  blocks
-    .map((block) =>
-      block.type === 'ul'
-        ? '<ul>' + block.items.map((item) => `<li>${guideParts(item)}</li>`).join('') + '</ul>'
-        : `<p>${guideParts(block.parts)}</p>`
-    )
-    .join('');
+// Same block types GuidePage.jsx renders (2026-12-13: h2, table, faq added).
+function guideBlock(block) {
+  switch (block.type) {
+    case 'ul':
+      return '<ul>' + block.items.map((item) => `<li>${guideParts(item)}</li>`).join('') + '</ul>';
+    case 'h2':
+      return `<h2>${esc(block.text)}</h2>`;
+    case 'table':
+      return (
+        '<table>' +
+        `<thead><tr>${block.columns
+          .map((c) => (c ? `<th scope="col">${esc(c)}</th>` : '<td></td>'))
+          .join('')}</tr></thead>` +
+        `<tbody>${block.rows
+          .map(
+            (row) =>
+              '<tr>' +
+              row
+                .map((cell, i) =>
+                  i === 0 && block.rowHeaders
+                    ? `<th scope="row">${esc(cell)}</th>`
+                    : `<td>${esc(cell)}</td>`
+                )
+                .join('') +
+              '</tr>'
+          )
+          .join('')}</tbody></table>`
+      );
+    case 'faq':
+      return block.items.map((it) => `<h3>${esc(it.q)}</h3><p>${guideParts(it.a)}</p>`).join('');
+    default:
+      return `<p>${guideParts(block.parts)}</p>`;
+  }
+}
+const guideBlocks = (blocks) => blocks.map(guideBlock).join('');
 
 // ── Blog body blocks (see PostBody in src/pages/BlogPost.jsx) ──
 // Strings are paragraphs and may hold inline [text](href) links. Objects are
@@ -472,7 +510,11 @@ function faqJsonLd(body = []) {
     mainEntity: items.map((it) => ({
       '@type': 'Question',
       name: it.q,
-      acceptedAnswer: { '@type': 'Answer', text: it.a },
+      // Blog answers are strings; guide answers are parts arrays.
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: typeof it.a === 'string' ? it.a : guidePartsText(it.a),
+      },
     })),
   };
 }
@@ -847,16 +889,31 @@ async function main() {
       title: guide.seoTitle,
       description: guide.description,
       ogType: 'article',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@type': 'Article',
-        headline: guide.title,
-        description: guide.description,
-        url: BASE + urlPath(guide.path),
-        author: { '@type': 'Person', name: 'Joe Nicholas' },
-        publisher: { '@type': 'Organization', name: SITE, url: BASE },
-      },
-      content: h1(guide.title) + guideBlocks(guide.blocks),
+      jsonLd: [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: guide.title,
+          description: guide.description,
+          url: BASE + urlPath(guide.path),
+          ...(guide.datePublished ? { datePublished: guide.datePublished } : {}),
+          ...(guide.dateModified ? { dateModified: guide.dateModified } : {}),
+          author: { '@type': 'Person', name: 'Joe Nicholas' },
+          publisher: { '@type': 'Organization', name: SITE, url: BASE },
+        },
+        faqJsonLd(guide.blocks),
+      ].filter(Boolean),
+      content:
+        h1(guide.title) +
+        // "Updated December 2026", same line GuidePage.jsx shows under the H1.
+        (guide.updated
+          ? `<p>Updated ${
+              guide.dateModified
+                ? `<time datetime="${esc(guide.dateModified)}">${esc(guide.updated)}</time>`
+                : esc(guide.updated)
+            }</p>`
+          : '') +
+        guideBlocks(guide.blocks),
     });
   }
 
@@ -1076,7 +1133,9 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
   const lastmodFor = (pg) => {
     const post = posts.find((ps) => `/blog/${ps.slug}` === pg.path);
-    return post?.date || today;
+    // Guides use their dateModified (2026-12-13).
+    const guide = GUIDES.find((g) => g.path === pg.path);
+    return post?.date || guide?.dateModified || today;
   };
   const sitemap =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +

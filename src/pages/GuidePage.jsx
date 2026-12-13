@@ -13,6 +13,9 @@ import { GUIDES } from "../data/guides";
 //
 // Styling follows About.jsx: Bebas headline, DM Sans body, solid white
 // text (no muted grays), amber links.
+//
+// 2026-12-13: renders the h2, table and faq blocks and the "Updated" line
+// added to guides.js. prerender.mjs renders the same blocks for crawlers.
 
 const AMBER = "#f59e0b";
 
@@ -79,6 +82,62 @@ const styles = {
     paddingLeft: "1.25rem",
   },
   li: { margin: "0 0 0.6rem" },
+  updated: {
+    fontFamily: "'DM Mono', monospace",
+    fontSize: "0.8rem",
+    letterSpacing: "0.05em",
+    color: "#fff",
+    margin: "1rem 0 0",
+  },
+  h2: {
+    fontFamily: "'Bebas Neue', sans-serif",
+    fontSize: "clamp(1.8rem, 5vw, 2.4rem)",
+    color: "#fff",
+    letterSpacing: "0.03em",
+    lineHeight: 1,
+    margin: "2.5rem 0 1rem",
+  },
+  h3: {
+    fontFamily: "'DM Sans', sans-serif",
+    fontSize: "1.1rem",
+    fontWeight: 700,
+    color: "#fff",
+    margin: "1.5rem 0 0.5rem",
+  },
+  tableWrap: {
+    overflowX: "auto",
+    margin: "0 0 1.5rem",
+  },
+  table: {
+    width: "100%",
+    borderCollapse: "collapse",
+    fontFamily: "'DM Sans', sans-serif",
+    fontSize: "0.95rem",
+    lineHeight: 1.5,
+    color: "#fff",
+  },
+  th: {
+    textAlign: "left",
+    verticalAlign: "top",
+    padding: "0.65rem 0.75rem",
+    borderBottom: "2px solid rgba(245,158,11,0.5)",
+    color: AMBER,
+    fontWeight: 700,
+  },
+  rowTh: {
+    textAlign: "left",
+    verticalAlign: "top",
+    padding: "0.65rem 0.75rem",
+    borderBottom: "1px solid rgba(245,158,11,0.2)",
+    color: "#fff",
+    fontWeight: 700,
+  },
+  td: {
+    verticalAlign: "top",
+    padding: "0.65rem 0.75rem",
+    borderBottom: "1px solid rgba(245,158,11,0.2)",
+    color: "#fff",
+  },
   link: {
     color: AMBER,
     textDecoration: "underline",
@@ -127,6 +186,47 @@ function Parts({ parts, slug }) {
   return parts.map((part, i) => <Part key={i} part={part} slug={slug} />);
 }
 
+// A real <table>: column headings in <thead>, and with rowHeaders the first
+// cell of each row is a row heading. Wrapped so it scrolls on phones.
+function GuideTable({ block }) {
+  return (
+    <div style={styles.tableWrap}>
+      <table style={styles.table}>
+        <thead>
+          <tr>
+            {block.columns.map((c, i) =>
+              c ? (
+                <th key={i} scope="col" style={styles.th}>
+                  {c}
+                </th>
+              ) : (
+                <td key={i} style={styles.th} />
+              )
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {block.rows.map((row, r) => (
+            <tr key={r}>
+              {row.map((cell, i) =>
+                i === 0 && block.rowHeaders ? (
+                  <th key={i} scope="row" style={styles.rowTh}>
+                    {cell}
+                  </th>
+                ) : (
+                  <td key={i} style={styles.td}>
+                    {cell}
+                  </td>
+                )
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function GuidePage({ slug }) {
   const guide = GUIDES.find((g) => g.slug === slug);
 
@@ -145,6 +245,16 @@ export default function GuidePage({ slug }) {
         <div style={styles.heroInner}>
           <p style={styles.kicker}>Crate Digging Guide</p>
           <h1 style={styles.h1}>{guide.title}</h1>
+          {guide.updated && (
+            <p style={styles.updated}>
+              Updated{" "}
+              {guide.dateModified ? (
+                <time dateTime={guide.dateModified}>{guide.updated}</time>
+              ) : (
+                guide.updated
+              )}
+            </p>
+          )}
         </div>
       </header>
 
@@ -159,6 +269,30 @@ export default function GuidePage({ slug }) {
                   </li>
                 ))}
               </ul>
+            );
+          }
+          if (block.type === "h2") {
+            return (
+              <h2 key={i} style={styles.h2}>
+                {block.text}
+              </h2>
+            );
+          }
+          if (block.type === "table") {
+            return <GuideTable key={i} block={block} />;
+          }
+          if (block.type === "faq") {
+            return (
+              <React.Fragment key={i}>
+                {block.items.map((item, j) => (
+                  <React.Fragment key={j}>
+                    <h3 style={styles.h3}>{item.q}</h3>
+                    <p style={styles.p}>
+                      <Parts parts={item.a} slug={guide.slug} />
+                    </p>
+                  </React.Fragment>
+                ))}
+              </React.Fragment>
             );
           }
           // The first paragraph is the answer, so it gets a little more weight.
