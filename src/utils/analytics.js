@@ -235,9 +235,40 @@ export function isMonetized(url) {
   // Discogs has no affiliate program; partner sites use UTM only.
   if (u.includes('discogs.com')) return 'n_a_discogs';
 
+  // Turntable Lab (Affiliatly, aff=56122). Added 2026-12-14: eBay and
+  // CDandLP above both report NO_LEAK when their domain shows up with its
+  // tracking param missing. Turntable Lab had no such branch, so if
+  // functions/api/search-turntablelab.js (or any hand-built Turntable Lab
+  // link) ever stopped appending aff=, the click fell through to 'n_a'
+  // below and the leak never surfaced. Checked ahead of the generic aff=
+  // test further down so a stripped param is caught here instead.
+  if (u.includes('turntablelab.com')) {
+    return /[?&]aff=/.test(u) ? 'yes' : 'NO_LEAK';
+  }
+
+  // Awin long-form links (Retrolife's awinTrackingUrl, VNYL's awclick.php
+  // URL). Same reasoning as Turntable Lab: an awin1.com URL missing its
+  // publisher/advertiser ids is a leak, not an unrecognized link. VNYL's
+  // real URL carries mid= and awinaffid=; Retrolife's long form carries
+  // awinmid= and awinaffid=.
+  if (u.includes('awin1.com')) {
+    return u.includes('awinmid=') || u.includes('awinaffid=') || /[?&]mid=\d/.test(u)
+      ? 'yes'
+      : 'NO_LEAK';
+  }
+
+  // Retrolife's own storefront, unwrapped. The tracked link is always the
+  // tidd.ly shortlink (or the awin1.com long form above) — a bare link to
+  // retrolifeplayer.com means the tracked redirect was dropped somewhere,
+  // which is the leak case for this partner.
+  if (u.includes('retrolifeplayer.com')) return 'NO_LEAK';
+
   // Third-party affiliate networks used on the Deals page.
   // tidd.ly is an affiliate shortlink domain; aff= / awinmid= / awinaffid=
   // are the query-string forms used by Turntable Lab and AWIN merchants.
+  // tidd.ly is Awin's own shortener and is opaque by design — there is no
+  // "right domain, missing param" state to detect from the shortlink
+  // itself the way there is above, so it still reports 'yes' unconditionally.
   if (
     u.includes('tidd.ly') ||
     /[?&]aff=/.test(u) ||
@@ -280,11 +311,18 @@ export function isMonetized(url) {
  * @param {number} [o.position]   1-based rank in the result list
  * @param {string} [o.searchTerm] Query that produced this result
  * @param {string} [o.notify]     Custom ntfy message; omit to skip the ping
- * @param {boolean} [o.isAffiliate] Explicit override for the `monetized`
- *   dimension. Use where the data already declares affiliate status (the
- *   Deals page store list) rather than trusting URL sniffing — an
- *   affiliate network can change its link format without warning, and a
- *   declared flag will not silently start reporting 'n_a'.
+ * @param {boolean} [o.isAffiliate] Declared affiliate status (the Deals
+ *   page store list) rather than trusting URL sniffing alone — a store's
+ *   card data is the better source for "this is one of our affiliate
+ *   partners" than pattern-matching its URL. `isAffiliate: true` still
+ *   confirms the URL with isMonetized() before reporting 'yes': if the
+ *   URL doesn't actually check out (tracking param stripped, broken link),
+ *   the click reports NO_LEAK instead of blindly trusting the declared
+ *   flag. Added 2026-12-14 — before this, a declared affiliate card
+ *   always reported 'yes' even when its outbound URL had lost its
+ *   tracking param, which is exactly the leak the weekly check exists to
+ *   catch. `isAffiliate: false` is unconditional, since declaring a link
+ *   deliberately unmonetized needs no URL check.
  */
 export function trackStoreClick(o = {}) {
   const {
@@ -317,12 +355,18 @@ export function trackStoreClick(o = {}) {
     item_id: itemId !== undefined ? String(itemId) : undefined,
     result_position: Number.isFinite(Number(position)) ? Number(position) : undefined,
     search_term: searchTerm,
-    // A declared affiliate flag wins over URL sniffing. `false` is
-    // meaningful here (a deliberately unmonetized link), so only an
-    // undefined flag falls back to inspecting the URL.
+    // `false` is meaningful here (a deliberately unmonetized link) and
+    // wins outright. `true` is a declaration, not a guarantee — it still
+    // gets checked against the URL, and only reports 'yes' when
+    // isMonetized(storeUrl) agrees; otherwise it reports NO_LEAK, since a
+    // card we declared affiliate whose URL doesn't check out is the leak
+    // case, not a card to trust at face value. An undefined flag falls
+    // back to inspecting the URL alone.
     monetized:
       isAffiliate === true
-        ? 'yes'
+        ? isMonetized(storeUrl) === 'yes'
+          ? 'yes'
+          : 'NO_LEAK'
         : isAffiliate === false
         ? 'not_affiliate'
         : isMonetized(storeUrl),

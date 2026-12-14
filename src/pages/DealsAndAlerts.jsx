@@ -105,11 +105,13 @@ export function Deals() {
               storeName: name,
               storeUrl: url,
               clickSource: CLICK_SOURCES.DEALS,
-              // `affiliate` comes from the curatedStores data, so the
-              // monetized dimension reflects what we actually declared
-              // rather than what the URL happens to look like. Turntable
-              // Lab (aff=), Retrolife (tidd.ly) and VNYL (awin1.com) are live
-              // programs; everything else on this list is currently unmonetized.
+              // `affiliate` comes from the curatedStores data: Turntable
+              // Lab (aff=), Retrolife (tidd.ly) and VNYL (awin1.com) are
+              // live programs; everything else on this list is currently
+              // unmonetized. trackStoreClick() still checks `url` against
+              // isMonetized() before trusting this flag — a true-but-
+              // broken link (tracking param stripped) reports NO_LEAK
+              // instead of a false 'yes'. See analytics.js, 2026-12-14.
               isAffiliate: Boolean(affiliate),
               notify: `${name} (deals page)`,
             })}
