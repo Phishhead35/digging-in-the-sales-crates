@@ -1414,7 +1414,12 @@ export const ARTISTS = {
       discogs: 'The Notorious B.I.G.',
       ebay: 'Notorious BIG vinyl LP',
       cdandlp: 'Notorious B.I.G.',
+      // Same term as the Turntable Lab search Joe confirmed; the dotted name is untested there.
+      turntablelab: 'Notorious BIG',
     },
+    // Turntable Lab stock confirmed by Joe on December 15, 2026, via
+    // turntablelab.com/search?q=Notorious+BIG.
+    turntablelabEligible: true,
     // Amazon left off until Joe confirms current Ready to Die vinyl listings
     // (Rhino keeps it in print, so it likely qualifies); flip amazonEligible
     // to true and add an amazonSearchTerm then.
