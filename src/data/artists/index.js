@@ -1405,6 +1405,43 @@ export const ARTISTS = {
     },
   },
 
+  'notorious-big': {
+    slug: 'notorious-big',
+    name: 'The Notorious B.I.G.',
+    tagline: 'Brooklyn\'s Biggie Smalls: one studio album in his lifetime, Ready to Die, and a crate of Isaac Hayes, Mtume and Isley Brothers records behind it.',
+    genres: ['Hip-Hop', 'East Coast'],
+    searchTerms: {
+      discogs: 'The Notorious B.I.G.',
+      ebay: 'Notorious BIG vinyl LP',
+      cdandlp: 'Notorious B.I.G.',
+    },
+    // Amazon left off until Joe confirms current Ready to Die vinyl listings
+    // (Rhino keeps it in print, so it likely qualifies); flip amazonEligible
+    // to true and add an amazonSearchTerm then.
+    amazonEligible: false,
+    bio: [
+      'The Notorious B.I.G. was born Christopher George Latore Wallace on May 21, 1972, in Brooklyn, New York. He signed with Sean "Puffy" Combs and released his debut, Ready to Die, on Bad Boy on September 13, 1994. It was the only studio album he released in his lifetime. He was killed in Los Angeles on March 9, 1997, at 24, and Life After Death followed on March 25, 1997. In 2024 the Library of Congress added Ready to Die to the National Recording Registry.',
+      'Ready to Die is a sample digger\'s record. "Juicy" is built on Mtume\'s "Juicy Fruit," and "Big Poppa" takes from the Isley Brothers\' "Between the Sheets." Easy Mo Bee produced "Warning" on Isaac Hayes\' version of "Walk On By," and "Gimme the Loot" lifts from Gang Starr\'s "Just to Get a Rep." DJ Premier produced "Unbelievable." The Hayes source lives on our [Isaac Hayes](/artists/isaac-hayes/) page, and the Premier side on our [Gang Starr](/artists/gang-starr/) page.',
+      'Ready to Die has been pressed many times: a numbered white 2LP for Record Store Day 2013, two Vinyl Me, Please runs (2017 and a 2022 repress), a 2021 Bad Boy/Rhino 2LP and a 2024 30th Anniversary edition. Unofficial pressings circulate too. We sorted out which copy to buy, and how to spot a fake, in [Which Copy of Ready to Die Should You Actually Buy?](/blog/notorious-big-ready-to-die-which-copy-to-buy/).',
+    ],
+    essentialRecords: [
+      { title: 'Ready to Die', year: 1994, label: 'Bad Boy' },
+      { title: 'Life After Death', year: 1997, label: 'Bad Boy' },
+      { title: 'Born Again', year: 1999, label: 'Bad Boy' },
+      { title: 'Duets: The Final Chapter', year: 2005, label: 'Bad Boy' },
+    ],
+    producerCredits: [
+      '"Warning" (Ready to Die, 1994) produced by Easy Mo Bee, samples Isaac Hayes, "Walk On By"',
+      '"Juicy" produced by Poke and Sean "Puffy" Combs, samples Mtume, "Juicy Fruit"',
+      '"Big Poppa" produced by Chucky Thompson and Sean "Puffy" Combs, samples The Isley Brothers, "Between the Sheets"',
+      '"Unbelievable" produced by DJ Premier, samples R. Kelly, "Your Body\'s Callin\'"',
+    ],
+    seo: {
+      title: 'The Notorious B.I.G. Vinyl Records | Digging in the Sales Crates',
+      description: 'Find Notorious B.I.G. vinyl records across Discogs, eBay, CDandLP, and Turntable Lab. Shop Ready to Die, Life After Death and the Record Store Day and VMP pressings.',
+    },
+  },
+
 };
 
 export const GENRES = {

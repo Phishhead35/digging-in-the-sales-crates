@@ -5,6 +5,69 @@
 //  in /blog-drafts — review, then convert into an entry below.
 // ─────────────────────────────────────────────────────────────
 export const BLOG_POSTS = {
+  'notorious-big-ready-to-die-which-copy-to-buy': {
+    slug: 'notorious-big-ready-to-die-which-copy-to-buy',
+    image: '/og/notorious-big-ready-to-die-which-copy-to-buy.png',
+    title: `Which Copy of Ready to Die Should You Actually Buy?`,
+    series: 'MARKET WATCH',
+    date: '2026-12-15',
+    dateDisplay: 'December 15, 2026',
+    excerpt: `We own three copies of the Notorious B.I.G.'s Ready to Die: a Vinyl Me, Please pressing, a sealed Record Store Day white vinyl and an unofficial German pressing. Which one to play, which to keep, and how to spot a fake.`,
+    body: [
+      `Our [video on Easy Mo Bee flipping Isaac Hayes' "Walk On By" into "Warning"](https://www.youtube.com/watch?v=qk1sDoWLZAo) pulled more than 23,000 views on Facebook alone, and the comments kept circling one question: which Ready to Die should you own? We have three copies on our shelf. (The Hayes side of the story lives on our [Isaac Hayes page](/artists/isaac-hayes/), and more of his catalog turns up in [The Beastie Boys and Ghostface Went Digging in the Same Catalog](/blog/isaac-hayes-beastie-boys-ghostface-sample-dig/).)`,
+
+      { type: 'h2', text: `To play: the Vinyl Me, Please pressing` },
+      `VMP has pressed [Ready to Die](/artists/notorious-big/) twice, and the two look identical. The first was its Record of the Month for September 2017. The second was an Essentials repress in February 2022. Both carry catalog number R1-562969, and both split the 2LP into a red disc and a white disc, each with black splatter. The tell is the strip: the 2022 copy ships with a black VMP OBI. No OBI and a 2017 date means the first run. VMP credits the mastering to Barry Grint at Alchemy. Ours is the 2022 copy, the one we actually play.`,
+
+      { type: 'h2', text: `To keep: the 2013 Record Store Day white vinyl` },
+      `For Record Store Day on April 20, 2013, Rhino issued Ready to Die as a numbered white 2LP in a gatefold with the original artwork. Our copy is still sealed, numbered 2,144 of 3,000, with a silver "Record Store Day Exclusive" sticker in the lower right corner. (Record Store Day's own listing puts the quantity at 2,850, so the printed run and the shipped count don't quite match.) Europe got its own RSD edition that year on gold vinyl, 1,000 copies, with a sticker that wrongly says white. Neither should be confused with the black 180g reissue that followed that September: no numbering, no RSD sticker.`,
+
+      { type: 'h2', text: `To avoid: unofficial pressings` },
+      `Our third copy is the warning. It is titled "Ready to Die The Remastered LP," reads Made in Germany, carries catalog number BIGGIEREADY002, and names no label or pressing plant anywhere, yet still bills itself as a Limited Edition. It has no barcode, a cover that looks nothing like the real one, and neon yellow wax. It also plays noticeably lower than our VMP. Every official copy we own credits Bad Boy, Rhino or both. If a listing can't show you that, keep scrolling.`,
+
+      { type: 'h2', text: `If you just want it on wax` },
+      `The easy buys are still in print: the 2021 Bad Boy/Rhino 2LP (R1 94567, pressed at Memphis Record Pressing) with the original baby cover, and the 2024 30th Anniversary 2LP with new cover art. An original 1994 copy is another purchase entirely. Match the labels and runout to a Discogs entry before you pay collector money.`,
+
+      { type: 'h2', text: `Our call` },
+      `Play the VMP. Keep the RSD sealed. Skip anything without a label credit. Our search checks Discogs, eBay, CDandLP and Turntable Lab at once, so let it find the cleanest copy of whichever one you're after.`,
+      { type: 'cta', label: 'Compare copies of Ready to Die', href: '/search/?q=ready+to+die', note: 'eBay, Discogs, CDandLP and Turntable Lab in one search.' },
+
+      { type: 'h2', text: `FAQ` },
+      {
+        type: 'faq',
+        items: [
+          { q: `What does Biggie's "Warning" sample?`, a: `Isaac Hayes' version of "Walk On By." Easy Mo Bee produced "Warning" for Ready to Die (Bad Boy, 1994).` },
+          { q: `How do you tell the 2017 and 2022 VMP pressings of Ready to Die apart?`, a: `Both share catalog number R1-562969 and the same red and white splatter colors. The February 2022 Essentials repress comes with a black VMP OBI strip; the September 2017 Record of the Month pressing does not.` },
+          { q: `How many Record Store Day 2013 white vinyl copies of Ready to Die were made?`, a: `Copies are numbered out of 3,000. Record Store Day's own listing gives a quantity of 2,850. A separate European RSD edition on gold vinyl was limited to 1,000.` },
+          { q: `How can you spot an unofficial Ready to Die pressing?`, a: `Look for a label credit. The official pressings we own credit Bad Boy, Rhino or both. The unofficial copy we own names no label or pressing plant, has no barcode and uses different cover art.` },
+          { q: `Where can I compare copies?`, a: `Vinyl Search checks eBay, Discogs, CDandLP and Turntable Lab at once.` },
+        ],
+      },
+      { type: 'links', title: 'Keep digging', items: [
+        { text: 'The Notorious B.I.G. vinyl', href: '/artists/notorious-big/' },
+        { text: 'Isaac Hayes vinyl', href: '/artists/isaac-hayes/' },
+        { text: 'The Beastie Boys and Ghostface Went Digging in the Same Catalog, Twelve Years Apart', href: '/blog/isaac-hayes-beastie-boys-ghostface-sample-dig/' },
+        { text: 'Which Copy of Led Zeppelin IV Should You Actually Buy?', href: '/blog/led-zeppelin-iv-which-copy-to-buy/' },
+      ] },
+      `Vinyl Search checks eBay, Discogs, CDandLP and Turntable Lab at once. Discogs links are plain links; we earn nothing on them.`,
+    ],
+    shopArtists: [
+      {
+        name: 'The Notorious B.I.G.: Ready to Die',
+        pageSlug: 'notorious-big',
+        searchTerms: {
+          discogs: 'Notorious B.I.G. Ready To Die',
+          ebay: 'Notorious BIG Ready To Die vinyl LP',
+          cdandlp: 'Notorious B.I.G. Ready To Die',
+        },
+      },
+    ],
+    seo: {
+      title: `Ready to Die Vinyl: Which Copy of Biggie's Debut to Buy (VMP, RSD, Fakes)`,
+      description: `The Notorious B.I.G.'s Ready to Die on vinyl: the 2017 and 2022 Vinyl Me, Please pressings, the numbered 2013 Record Store Day white 2LP, and how to spot an unofficial copy.`,
+    },
+  },
+
   'eazy-e-we-want-eazy-bootsy-sample': {
     slug: 'eazy-e-we-want-eazy-bootsy-sample',
     image: '/og/eazy-e-we-want-eazy-bootsy-sample.png',
