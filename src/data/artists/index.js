@@ -1447,6 +1447,46 @@ export const ARTISTS = {
     },
   },
 
+  'jimi-hendrix': {
+    slug: 'jimi-hendrix',
+    name: 'Jimi Hendrix',
+    tagline: 'Three studio albums with the Experience, a shelf of live records, and samples in the Pharcyde and Beastie Boys crates.',
+    genres: ['Rock', 'Blues Rock', 'Psychedelic Rock'],
+    searchTerms: {
+      discogs: 'Jimi Hendrix',
+      ebay: 'Jimi Hendrix vinyl LP',
+      cdandlp: 'Jimi Hendrix',
+    },
+    // Turntable Lab lists seven Hendrix LPs, but every one was sold out on
+    // December 21, 2026 (turntablelab.com/search?q=jimi+hendrix). Flip to true
+    // when they restock.
+    turntablelabEligible: false,
+    // Amazon left off until Joe checks the listings: live Hendrix LPs that
+    // are not from the estate are common, same concern as Tool. If the
+    // results look clean, set true and add amazonSearchTerm.
+    amazonEligible: false,
+    bio: [
+      'Jimi Hendrix was born in Seattle on November 27, 1942, and died in London on September 18, 1970, at 27. He formed the Jimi Hendrix Experience in London in 1966 with Noel Redding on bass and Mitch Mitchell on drums. The three studio albums they made together, Are You Experienced, Axis: Bold as Love and Electric Ladyland, all came out between May 1967 and October 1968.',
+      'Hip-hop found him early. The Pharcyde\'s "Passin\' Me By" samples "Are You Experienced," and the Beastie Boys built "Jimmy James," the opening track on Check Your Head, from pieces of several Hendrix songs, "Foxy Lady" among them. More of that story is on our [Beastie Boys page](/artists/beastie-boys/).',
+      'For collectors, the first thing to know is that the UK and US versions of the early albums differ. The UK Are You Experienced (Track, May 1967) has "Red House"; the US version (Reprise, August 1967) dropped it for the singles. American buyers got a different take of the song on Smash Hits in 1969. The second thing is that live Hendrix records come from many labels, and not all of them are official. We sorted out one of the strangest, a 1968 club jam with Jim Morrison, in [Hendrix and Jim Morrison on One Record: Which Copy Do You Have?](/blog/jimi-hendrix-jim-morrison-scene-club-lp-which-copy/).',
+    ],
+    essentialRecords: [
+      { title: 'Are You Experienced', year: 1967, label: 'Track / Reprise' },
+      { title: 'Axis: Bold as Love', year: 1967, label: 'Track / Reprise' },
+      { title: 'Electric Ladyland', year: 1968, label: 'Track / Reprise' },
+      { title: 'Smash Hits', year: 1969, label: 'Reprise' },
+      { title: 'Band of Gypsys', year: 1970, label: 'Capitol' },
+    ],
+    producerCredits: [
+      '"Are You Experienced" (1967) sampled by The Pharcyde, "Passin\' Me By"',
+      '"Foxy Lady" (1967) sampled by Beastie Boys, "Jimmy James" (1992)',
+    ],
+    seo: {
+      title: 'Jimi Hendrix Vinyl Records | Digging in the Sales Crates',
+      description: 'Find Jimi Hendrix vinyl records across Discogs, eBay, CDandLP, and Turntable Lab. Shop Are You Experienced, Axis: Bold as Love, Electric Ladyland, Smash Hits and Band of Gypsys.',
+    },
+  },
+
 };
 
 export const GENRES = {

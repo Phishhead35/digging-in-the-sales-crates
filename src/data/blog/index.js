@@ -5,6 +5,80 @@
 //  in /blog-drafts — review, then convert into an entry below.
 // ─────────────────────────────────────────────────────────────
 export const BLOG_POSTS = {
+  'jimi-hendrix-jim-morrison-scene-club-lp-which-copy': {
+    slug: 'jimi-hendrix-jim-morrison-scene-club-lp-which-copy',
+    image: '/og/jimi-hendrix-jim-morrison-scene-club-lp-which-copy.png',
+    title: `Hendrix and Jim Morrison on One Record: Which Copy Do You Have?`,
+    series: 'CRATE SPOTLIGHT',
+    date: '2026-12-21',
+    dateDisplay: 'December 21, 2026',
+    excerpt: `Jimi Hendrix taped a 1968 club jam with a very loud Jim Morrison, and it has been sold under a pile of titles ever since. We own the 1980 Red Lightnin' LP. Here is how to tell which copy you have, and what to pay.`,
+    body: [
+      `One night in March 1968, [Jimi Hendrix](/artists/jimi-hendrix/) was jamming at the Scene, a club on West 46th Street in New York, when Jim Morrison of the Doors got on stage. Hendrix had a tape machine running. The sleeve credits Morrison with vocals, harmonica and "obscenities," and it isn't kidding. When we spun it on TikTok, we stuck to "Red House."`,
+
+      { type: 'h2', text: `Our copy: Red Lightnin' RL0015` },
+      `Ours is Woke Up This Morning and Found Myself Dead, the UK LP that Red Lightnin' put out in 1980. It's a real label release, with catalog number RL0015 and sleeve notes, and Discogs doesn't tag it as unofficial. That doesn't make it an estate release. Biographer Keith Shadwick says the tape was stolen from Hendrix's apartment. The 1980 sleeve notes say it belonged to Mick Cox, the guitarist in Eire Apparent. We found no version issued by the Hendrix estate.`,
+      `Read the credits with some doubt, too. Johnny Winter is listed on rhythm guitar, and he denied ever meeting Morrison. The official Hendrix site dates the jam to March 7. Other sources say March 13, or even June.`,
+
+      { type: 'h2', text: `Check the number before you pay` },
+      `The same night has been sold under a pile of titles. Discogs sorts the common LPs like this:`,
+      {
+        type: 'table',
+        caption: `How Discogs lists the common Scene Club LPs, checked December 21, 2026`,
+        columns: ['Label / cat #', 'Title', 'Country, year', 'Discogs status'],
+        rows: [
+          ['Red Lightnin\' RL0015 (ours)', 'Woke Up This Morning and Found Myself Dead', 'UK, 1980', 'Regular release'],
+          ['Stony Plain SPL-1038', 'Woke Up This Morning and Found Myself Dead', 'Canada, 1981', 'Regular release'],
+          ['Red Lightnin\' RL 0048, picture disc', 'Woke Up This Morning and Found Myself Dead', 'UK, year not listed', 'Tagged unofficial'],
+          ['Surprise or Red Lightnin\' JTU AL 77', 'Woke Up This Morning and Found Myself Dead', 'Europe, 1981', 'Most versions tagged unofficial'],
+          ['Nutmeg NUT-1001', 'High, Live \'n Dirty', 'US, 1978', 'Tagged unofficial'],
+        ],
+      },
+      `Don't overpay for any of them. When we searched on December 21, the lone eBay copy was $49.95. The median Discogs sale for RL0015 was $11.27.`,
+      { type: 'cta', label: 'Compare copies of the Scene Club LP', href: '/search/?q=woke+up+this+morning+and+found+myself+dead', note: 'eBay, Discogs, CDandLP and Turntable Lab in one search.' },
+
+      { type: 'h2', text: `The Hendrix records to buy next` },
+      `If "Red House" is what hooks you, get Smash Hits. The US version of Are You Experienced left the song off in 1967, and American buyers got a different studio take on Smash Hits in July 1969. Used Reprise copies started at $10 on eBay in our search.`,
+      `For Hendrix on stage with the Experience, get Winterland. The single LP was recorded in San Francisco in October 1968, and Experience Hendrix and Legacy reissued it on April 3, 2026. "Like a Rolling Stone" runs eleven minutes.`,
+
+      { type: 'h2', text: `Our call` },
+      `Buy RL0015 for the story, and pay story money, not grail money. Buy Smash Hits and Winterland for the playing. Whichever version of the Scene Club LP you find, check the catalog number before you click buy.`,
+
+      { type: 'h2', text: `FAQ` },
+      {
+        type: 'faq',
+        items: [
+          { q: `Did Jimi Hendrix and Jim Morrison record together?`, a: `They were taped at a jam at the Scene club in New York in March 1968. It was a club night, not a studio session, and Hendrix's own tape machine caught it.` },
+          { q: `Is Woke Up This Morning and Found Myself Dead a bootleg?`, a: `It depends on the copy. Discogs lists the 1980 UK Red Lightnin' LP (RL0015) as a regular release and tags several other versions as unofficial. We found no version issued by the Hendrix estate.` },
+          { q: `How much is the Red Lightnin' LP worth?`, a: `The median Discogs sale for RL0015 was $11.27 when we checked on December 21, 2026.` },
+          { q: `Which US Hendrix album has "Red House" on it?`, a: `The original 1967 US version of Are You Experienced left it off. A different studio take came out in the US on Smash Hits in July 1969.` },
+        ],
+      },
+      { type: 'links', title: 'Keep digging', items: [
+        { text: 'Jimi Hendrix vinyl', href: '/artists/jimi-hendrix/' },
+        { text: 'Led Zeppelin vinyl', href: '/artists/led-zeppelin/' },
+        { text: 'Which Copy of Led Zeppelin IV Should You Actually Buy?', href: '/blog/led-zeppelin-iv-which-copy-to-buy/' },
+        { text: 'Which Copy of Ready to Die Should You Actually Buy?', href: '/blog/notorious-big-ready-to-die-which-copy-to-buy/' },
+      ] },
+      `Vinyl Search checks eBay, Discogs, CDandLP and Turntable Lab at once. Discogs links are plain links; we earn nothing on them.`,
+    ],
+    shopArtists: [
+      {
+        name: 'Jimi Hendrix: Smash Hits',
+        pageSlug: 'jimi-hendrix',
+        searchTerms: {
+          discogs: 'Jimi Hendrix Smash Hits',
+          ebay: 'Jimi Hendrix Smash Hits vinyl LP',
+          cdandlp: 'Jimi Hendrix Smash Hits',
+        },
+      },
+    ],
+    seo: {
+      title: `Hendrix and Jim Morrison LP: Woke Up This Morning and Found Myself Dead`,
+      description: `Which copy of the 1968 Jimi Hendrix and Jim Morrison Scene Club LP do you have? How to tell Red Lightnin' RL0015 from the versions tagged unofficial, and what to pay.`,
+    },
+  },
+
   'notorious-big-ready-to-die-which-copy-to-buy': {
     slug: 'notorious-big-ready-to-die-which-copy-to-buy',
     image: '/og/notorious-big-ready-to-die-which-copy-to-buy.png',
